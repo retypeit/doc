@@ -123,6 +123,7 @@ document.querySelectorAll('#touch button').forEach(b=>{
 cv.addEventListener('pointerdown',e=>{
   initAudio();
   const r=cv.getBoundingClientRect(),d=cv.width/r.width,lx=((e.clientX-r.left)*d-ox)/scale,ly=((e.clientY-r.top)*d-oy)/scale;
+  const b=toast&&toast.box; if(b&&state==='play'&&lx>=b.x&&lx<=b.x+b.w&&ly>=b.y&&ly<=b.y+b.h){toast=null;return;}
   if(state==='pause') state='play';
   else if(state==='play'&&ring) answerCall();
   else if(state==='call'||state==='puzzle'||state==='pzdone') pzClick(lx,ly);
@@ -197,6 +198,17 @@ function E(type,c,extra){
   const e=Object.assign({type,w:D[0],h:D[1],x:CX(c)*T+(T-D[0])/2,y:GY*T-D[1],vx:0,vy:0,dir:-1,state:0,t:Math.floor(Math.random()*60),active:false},extra||{});
   enemies.push(e);return e;
 }
+// inga lådor, hyllor eller flygande fiender i luften nära stup – annars går det inte att hoppa över
+function clearNearPits(){
+  const pits=[];for(let c=0;c<COLS;c++)if(!map[12][c])pits.push(c);
+  const near=c=>pits.some(g=>c>=g-4&&c<=g+3), air=(r,c)=>[2,3,4,10].includes(map[r][c]);
+  for(let r=2;r<=10;r++)for(let c=0;c<COLS;c++){ if(!air(r,c))continue;
+    let e=c;while(e+1<COLS&&air(r,e+1))e++;
+    let hit=false;for(let k=c;k<=e;k++)if(near(k))hit=true;
+    if(hit)for(let k=c;k<=e;k++){map[r][k]=0;delete qc[k+','+r];}
+    c=e; }
+  enemies=enemies.filter(e=>e.type!=='uvi'||!near(Math.floor((e.x+e.w/2)/T)));
+}
 function build(){
   for(const row of map)row.fill(0);
   qc={};enemies=[];items=[];coins=[];scrolls=[];parts=[];ftexts=[];bumps={};plats=[];shots=[];events=[];boss=null;bossAlive=true;chairs=[];boss2Alive=true;pills=[];
@@ -249,6 +261,7 @@ function build(){
   enemies.push(boss);
   // slutbossen: Arge Bertil – arg patient som blir frisk av medicin
   enemies.push({type:'boss',b2:true,w:26,h:38,x:CX(236)*T,y:GY*T-38,vx:0,vy:0,dir:-1,hp:6,inv:0,t:0,awake:false,state:0,active:true,jt:100,st:80,sup:200,sayT:0,talk:120});
+  clearNearPits();
   [17,82,139,186,220].forEach(c=>{if(!inCut(c))chairs.push({x:CX(c)*T,y:GY*T-14,w:16,h:14,cool:0});});
 }
 
@@ -1211,11 +1224,15 @@ function drawProgress(){
   txt('Till '+tgt[1]+': '+d+' m',VW/2,21,5,'#ffd23f','center');
   txt('Gått '+tm+' · '+Math.round(100*pc/(COLS-4))+'%',376,21,5,'#cfe3f2','right');
 }
+let baseOy=0;
 function drawToastUI(){
   if(toast){
     const w=316,sl=Math.min(1,toast.t/12),out=toast.t>500?(toast.t-500)/40:0;
     const lines=wrap(toast.body,w-16,6.8), h=20+lines.length*9;
-    const x=(VW-w)/2,y=52-(1-sl)*90-out*90;
+    // på mobil: högst upp på skärmen (tryck för att stänga)
+    const top=matchMedia('(pointer:coarse)').matches?1:52;
+    const x=(VW-w)/2,y=top-(1-sl)*90-out*90;
+    toast.box={x,y:y+(oy-baseOy)/scale,w,h};
     rectUI(x-1,y-1,w+2,h+2,'#12467f');rectUI(x,y,w,h,'#fff8dc');rectUI(x,y,w,11,'#1f5fa8');
     txt('JOURNAL ▸ '+toast.title.toUpperCase(),x+6,y+2,6.5,'#fff','left',false);
     lines.forEach((l,i)=>txt(l,x+8,y+15+i*9,6.8,'#2b3a55','left',false));
@@ -1276,7 +1293,7 @@ function draw(){
   ctx.drawImage(off,0,ct,VW,VH-ct-cb,ox,oy+ct*scale,VW*scale,(VH-ct-cb)*scale);
   ctx.save();ctx.beginPath();ctx.rect(ox,oy+ct*scale,VW*scale,(VH-ct-cb)*scale);ctx.clip();
   // HUD, skyltar och meddelanden flyttas ned lika mycket som vyn beskärs
-  const shifted=fn=>{oy+=ct*scale;fn();oy-=ct*scale;};
+  const shifted=fn=>{baseOy=oy;oy+=ct*scale;fn();oy-=ct*scale;};
   // flytande texter & skyltar
   shifted(drawSigns);
   if(state==='play'||state==='win'){drawBubbles();drawRing();}
