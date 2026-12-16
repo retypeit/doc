@@ -210,7 +210,7 @@ button{touch-action:manipulation}
   <ul>
     <li>Läs journalen och <b>beställ undersökningar</b> – provsvaren dröjer några sekunder, men du kan beställa flera test samtidigt.</li>
     <li><b>Rätt diagnos</b> ger poäng, extra för snabbhet och sviter.</li>
-    <li><b>Fel diagnos:</b> 30 % av tiden som är kvar försvinner (inte om det är 5 s eller mindre) och −50 poäng, men du kan gissa igen.</li>
+    <li><b>Fel diagnos:</b> 40 % av tiden som är kvar försvinner om du har mer än 10 s (30 % vid 5–10 s, inget vid 5 s eller mindre) och −50 poäng, men du kan gissa igen.</li>
     <li><b>Tiden går ut:</b> patienten går arg därifrån, du får minuspoäng och förlorar ett hjärta ❤️. Förlorar du alla tre är läkarkarriären över.</li>
     <li class="kb">Tangentbord: <b>1–9</b> väljer diagnos, <b>Enter</b> går vidare.</li>
   </ul>
@@ -498,10 +498,10 @@ function tick(){
 
 function answer(k){
   if(!S.running)return;
-  /* fel diagnos: -30 % av tiden, -50 poäng, knappen låses, patienten är kvar */
+  /* fel diagnos: -40 % av tiden, -50 poäng, knappen låses, patienten är kvar */
   if(k!==null&&k!==S.p.key){
     const btn=document.querySelector(`#dxgrid button[data-k="${k}"]`);
-    const cut=S.time>5?S.time*.3:0;   /* 30 % av kvarvarande tid, men inte när det är 5 s eller mindre */
+    const cut=S.time>10?S.time*.4:S.time>5?S.time*.3:0;   /* över 10 s: 40 %, 5–10 s: 30 %, annars ingen tid */
     S.p.wrong.add(k);S.time-=cut;S.score-=50;S.streak=0;sndBad();
     btn.disabled=true;btn.classList.add("x");floatTxt((cut?"−"+cut.toFixed(1)+" s  ":"")+"−50",btn);
     const pt=$("patient");pt.classList.remove("shake");void pt.offsetWidth;pt.classList.add("shake");
