@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minnesmottagningen – Sjukhuset Glömsta</title>
+<style>
+:root{--teal:#0f8b8d;--teal-d:#0a5f61;--mint:#dff1ef;--red:#d62839;--ink:#143133;--paper:#fffdf6;--amber:#f4a300;--green:#2a9d5c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:#b9d9d8;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+#app{max-width:1320px;margin:0 auto;padding:10px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--teal-d);color:#fff;border-radius:14px 14px 0 0;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;line-height:1.1}
+.logo .cross{background:#fff;color:var(--red);width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:26px;font-weight:900}
+.logo small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.14);border-radius:10px;padding:4px 12px;text-align:center;min-width:70px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.05em}
+#ticker{background:#102a2b;color:#ffd166;font-size:14px;padding:6px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .4s}
+#layout{display:grid;grid-template-columns:1fr 230px;background:var(--mint);border-radius:0 0 14px 14px}
+@media(max-width:1000px){#layout{grid-template-columns:1fr}#hall{margin:0 10px 10px!important}}
+#hall{background:var(--paper);border:3px solid #fff;border-radius:12px;margin:10px 10px 10px 0;padding:10px;align-self:start;max-height:690px;overflow-y:auto}
+#hall h3{margin:0 0 8px;font-size:15px}
+#hall .empty{font-size:13px;color:#789;margin:0}
+.pt{display:flex;gap:8px;align-items:center;background:#f1f7f6;border-radius:10px;padding:6px;margin-bottom:6px;animation:pop .4s}
+.pa{width:54px;height:54px;border-radius:50%;background:#fff;border:3px solid var(--green);overflow:hidden;flex:none}
+.pa svg{width:100%;height:100%}
+.pt small{color:#678}
+.pd{font-size:13px;font-weight:700;color:var(--teal-d)}
+main{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;padding:10px}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+#scene{position:relative;height:360px;border-radius:12px;overflow:hidden;background:linear-gradient(#e9f7f5 0 72%,#9bb7b5 72%);border:3px solid #fff}
+.win{position:absolute;left:18px;top:18px;width:120px;height:86px;border:6px solid #fff;background:linear-gradient(#8fd3ff,#d9f2ff);border-radius:6px;box-shadow:0 0 0 2px #9bb7b5;overflow:hidden}
+.win i{position:absolute;top:18px;left:-40px;width:46px;height:16px;background:#fff;border-radius:20px;animation:cloud 22s linear infinite}
+@keyframes cloud{to{left:130px}}
+.win:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:#fff}
+.wallclock{position:absolute;right:20px;top:18px;width:54px;height:54px;border-radius:50%;background:#fff;border:4px solid #5b7473;display:grid;place-items:center;font-size:12px}
+.sign{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;white-space:nowrap}
+.plant{position:absolute;right:16px;bottom:78px;font-size:44px}
+.bed{position:absolute;left:22px;bottom:78px;font-size:34px;opacity:.9}
+#patient{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-5px)}}
+#patient svg{width:140px;height:auto;display:block}
+#patient[data-m="4"]{animation:tremble .22s infinite}
+@keyframes tremble{25%{transform:translateX(-51%) rotate(-2deg)}75%{transform:translateX(-49%) rotate(2deg)}}
+#patient.leave{animation:leave 1.9s ease-in forwards}
+@keyframes leave{from{transform:translateX(-50%)}to{transform:translateX(330%);opacity:.2}}
+#patient.shake{animation:shake .5s}
+#patient.cheer{animation:cheer .6s}
+@keyframes shake{20%,60%{transform:translateX(-58%)}40%,80%{transform:translateX(-42%)}}
+@keyframes cheer{40%{transform:translateX(-50%) translateY(-26px) scale(1.08)}}
+.desk{position:absolute;left:0;right:0;bottom:0;height:70px;background:#8a5a34;border-top:6px solid #a8733f}
+.desk:after{content:"🧑‍⚕️ Du";position:absolute;right:16px;top:-48px;font-size:13px;font-weight:700;color:#fff;background:var(--teal);padding:2px 8px;border-radius:8px}
+.desk span{position:absolute;left:16px;top:12px;font-size:28px}
+#bubble{position:absolute;left:150px;right:90px;top:66px;z-index:2;background:#fff;border:2px solid #cfdcdc;border-radius:14px;padding:8px 12px;font-size:14px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+#bubble:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+@media(max-width:520px){#bubble{left:12px;right:12px;top:110px;font-size:13px}#patient svg{width:110px}}
+#chart{background:var(--paper);border:3px solid #fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+#chart h2{margin:0;font-size:18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#chart h2 small{font-weight:500;color:#587;font-size:13px}
+.timerwrap{height:16px;background:#e3e9e8;border-radius:8px;overflow:hidden;position:relative}
+#bar{height:100%;width:100%;background:var(--green);transition:background .3s}
+#timeTxt{position:absolute;inset:0;text-align:center;font-size:12px;font-weight:700;line-height:16px;color:#073}
+#findings{list-style:none;margin:0;padding:0;min-height:132px;display:flex;flex-direction:column;gap:5px;font-size:14px}
+#findings li{background:#f1f7f6;border-left:4px solid var(--teal);padding:5px 9px;border-radius:6px;animation:pop .3s}
+#findings li b{color:var(--teal-d)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tests button{background:#fff;border:2px solid var(--teal);color:var(--teal-d);border-radius:10px;padding:6px 4px;font-size:13px;font-weight:600;line-height:1.2}
+.tests button small{display:block;color:#a33;font-weight:500}
+.tests button:hover:not(:disabled){background:var(--teal);color:#fff}
+.tests button:disabled{opacity:.6;cursor:default}
+#dx{grid-column:1/-1}
+#dx h3{margin:2px 0 8px;font-size:15px}
+.dxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:620px){.dxgrid{grid-template-columns:repeat(2,1fr)}}
+.dxgrid button{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 8px;font-weight:700;font-size:15px;box-shadow:0 3px 0 var(--teal-d);position:relative}
+.dxgrid button kbd{position:absolute;top:3px;left:6px;font-size:10px;opacity:.65}
+.dxgrid button:hover:not(:disabled){background:#12a3a5}
+.dxgrid button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--teal-d)}
+.dxgrid button:disabled{opacity:.5;cursor:default}
+.dxgrid button.x{background:#8a9a9a;text-decoration:line-through;box-shadow:none}
+.overlay{position:fixed;inset:0;background:rgba(10,40,42,.72);display:none;place-items:center;padding:14px;z-index:10}
+.overlay.show{display:grid}
+.card{background:#fff;border-radius:18px;padding:22px 24px;max-width:560px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.4);animation:pop .3s}
+.card h1,.card h2{margin:0 0 8px}
+.card ul{padding-left:20px;line-height:1.5}
+.big{font-size:56px;text-align:center}
+.btn{background:var(--red);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #9b1b29;margin-top:10px}
+.btn:active{transform:translateY(2px)}
+.good{color:var(--green)}.bad{color:var(--red)}
+.pts{font-size:30px;font-weight:900}
+.note{font-size:12px;color:#678;margin-top:12px}
+#mute{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:4px 10px;font-size:18px}
+.float{position:fixed;font-weight:900;color:#fff;background:var(--red);padding:2px 8px;border-radius:8px;pointer-events:none;animation:up 1s forwards;z-index:5}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo"><div class="cross">+</div><div>Sjukhuset Glömsta<small>Plan 3 · Minnesmottagningen</small></div></div>
+    <div class="stats">
+      <div class="stat"><b id="sScore">0</b><span>Poäng</span></div>
+      <div class="stat"><b id="sLevel">1</b><span>Nivå</span></div>
+      <div class="stat"><b id="sCombo">0</b><span>Svit</span></div>
+      <div class="stat"><b id="sHearts">❤️❤️❤️</b><span>Licens</span></div>
+      <button id="mute" title="Ljud av/på">🔊</button>
+    </div>
+  </header>
+  <div id="ticker">📢 Välkommen till Minnesmottagningen!</div>
+  <div id="layout">
+  <main>
+    <section id="scene">
+      <div class="win"><i></i></div>
+      <div class="sign">🏥 MINNESMOTTAGNINGEN</div>
+      <div class="wallclock">🕑</div>
+      <div class="bed">🛏️</div>
+      <div class="plant">🪴</div>
+      <div id="bubble">…</div>
+      <div id="patient"></div>
+      <div class="desk"><span>🩺 📋 ☕</span></div>
+    </section>
+    <section id="chart">
+      <h2><span id="pName">Journal</span><small id="pAge"></small></h2>
+      <div class="timerwrap"><div id="bar"></div><div id="timeTxt"></div></div>
+      <ul id="findings"></ul>
+      <div class="tests" id="tests"></div>
+    </section>
+    <section id="dx">
+      <h3>Ställ diagnos:</h3>
+      <div class="dxgrid" id="dxgrid"></div>
+    </section>
+  </main>
+  <aside id="hall"><h3>🏆 Diagnostiserade</h3><div id="hallList"><p class="empty">Ingen än – dags att jobba!</p></div></aside>
+  </div>
+</div>
+
+<div class="overlay show" id="startO"><div class="card">
+  <div class="big">🧑‍⚕️🧠</div>
+  <h1>Minnesmottagningen</h1>
+  <p>Du är nyutexaminerad läkare på Sjukhuset Glömsta. Patienterna står i kö – och klockan tickar!</p>
+  <ul>
+    <li>Läs journalen och <b>beställ undersökningar</b> – provsvaren dröjer några sekunder, men du kan beställa flera test samtidigt.</li>
+    <li><b>Rätt diagnos</b> ger poäng, extra för snabbhet och sviter.</li>
+    <li><b>Fel diagnos:</b> −2 sekunder och −50 poäng, men du kan gissa igen.</li>
+    <li><b>Tiden går ut:</b> patienten går arg därifrån, du får minuspoäng och förlorar ett hjärta ❤️. Förlorar du alla tre är läkarkarriären över.</li>
+    <li>Tangentbord: <b>1–9</b> väljer diagnos, <b>Enter</b> går vidare.</li>
+  </ul>
+  <button class="btn" id="startBtn">Öppna mottagningen ▶</button>
+  <div class="note">Ett fiktivt spel för skojs skull – inte medicinsk rådgivning. Rekordet: <span id="hiStart">0</span> poäng.</div>
+</div></div>
+
+<div class="overlay" id="fbO"><div class="card" id="fbCard"></div></div>
+<div class="overlay" id="goO"><div class="card" id="goCard"></div></div>
+
+<script>
+"use strict";
+const DX = {
+  alz:{name:"Alzheimers sjukdom",age:[68,89],
+    intro:["Anhörig: patienten upprepar samma fråga om och om igen, sedan flera år.","Har sakta blivit glömskare. Hittade inte hem från affären i går.","Glömmer nyligen inträffade samtal men minns barndomen glasklart."],
+    klocka:["Alla siffror trängs ihop på ena sidan av urtavlan.","Ska rita 'tio över elva' – ritar siffrorna 10 och 11 i stället för visare."],
+    mmse:[14,23],labb:["Blodprover utan anmärkning. B12 och TSH normala.","Normala värden, inga tecken till infektion."],
+    mr:["Tydlig atrofi av hippocampus (medialt i tinningloben).","Förminskade tinninglober, särskilt hippocampus."],
+    gang:["Går normalt och rakryggat.","Inga motoriska fynd, normal gång."],
+    anh:["Smygande försämring över flera år, aldrig något tydligt hopp.","Sämre månad för månad – men ingen plötslig förändring."],
+    expl:"Smygande, långsamt progredierande episodiskt minnesförlust, hippocampusatrofi och normala blodprover – klassisk Alzheimer."},
+  vask:{name:"Vaskulär demens",age:[65,88],
+    intro:["Blev plötsligt sämre efter en liten stroke förra året.","Högt blodtryck, diabetes och rökare. Tänker långsamt och tappar planeringsförmågan.","Försämrades i trappsteg efter en TIA."],
+    klocka:["Klockan ritas långsamt och planlöst – svårt att komma igång och planera.","Siffrorna ok, men visarna fel. Exekutiva svårigheter."],
+    mmse:[16,25],labb:["Högt LDL-kolesterol och förhöjt HbA1c.","Blodsocker och blodfetter förhöjda."],
+    mr:["Flera små infarkter och uttalade vitsubstansförändringar.","Gamla lakunära infarkter och kärlskador i vit substans."],
+    gang:["Småstegad, bredbent gång. Lätt svaghet i ena armen.","Lätt hängande mungipa och svagare höger sida."],
+    anh:["Blev tvärt sämre en natt, sedan stabilt en tid, sedan ny försämring.","Försämringen har kommit i trappsteg."],
+    expl:"Kärlriskfaktorer, stegvis försämring, exekutiv påverkan och kärlskador på MR pekar på vaskulär demens."},
+  lewy:{name:"Lewykroppsdemens",age:[64,86],
+    intro:["Ser små barn och djur i sovrummet som ingen annan ser.","Klarhuvad en dag, helt förvirrad nästa. Slåss i sömnen.","Stelare och långsammare – och ser saker som inte finns."],
+    klocka:["Klockan ritas med stora svårigheter – visuospatialt tydligt påverkad.","Kopierar ritningar mycket dåligt, men minnet är bättre än väntat."],
+    mmse:[15,26],labb:["Normala blodprover.","Blodprover utan fynd."],
+    mr:["Relativt välbevarad hippocampus. Lätt generell atrofi.","Hippocampus påfallande välbevarad för graden av symtom."],
+    gang:["Stel, långsam gång med minskad armsvängning och lätt vilotremor.","Parkinsonism: stelhet och lätt darrning i vila."],
+    anh:["Skriker och sparkar i sömnen. Varierar kraftigt över dygnet.","Fick bli mycket sämre efter ett neuroleptikum."],
+    expl:"Synhallucinationer, fluktuerande vakenhet, REM-sömnbesvär och parkinsonism – klassiska kärnsymtom vid Lewykroppsdemens."},
+  ftd:{name:"Frontotemporal demens",age:[50,68],
+    intro:["Har blivit ohämmad: skämtar olämpligt och snattar. Förut stillsam.","Äter nästan bara sötsaker och har tappat empatin. Bara 58 år.","Total personlighetsförändring – initiativlös och likgiltig. Minnet 'okej' enligt familjen."],
+    klocka:["Klockan ritas hyfsat men impulsivt och slarvigt.","Klockan okej, men patienten tappar intresset mitt i."],
+    mmse:[20,28],labb:["Normala prover.","Blodprover utan anmärkning."],
+    mr:["Uttalad atrofi i frontal- och tinninglober ('knivsegg').","Förtvining i pannloberna."],
+    gang:["Normal gång, men rastlös och vandrar runt.","Inga motoriska fynd."],
+    anh:["Började för två år sedan med konstigt beteende – inte glömska.","Familjen: 'Det är inte samma person längre.' Glömskan kom sent."],
+    expl:"Tidig personlighets- och beteendeförändring i relativt låg ålder, bevarat minne i början och frontal atrofi – frontotemporal demens."},
+  nph:{name:"Normaltryckshydrocefalus",age:[66,86],
+    intro:["Vinglar, kissar på sig och har blivit glömsk.","Går som om skorna var fastklistrade i golvet. Har urinläckage.","Familjen oroar sig mest för gången och inkontinensen."],
+    klocka:["Psykomotoriskt långsam; klockan ofullständig.","Långsam men någorlunda OK klocka."],
+    mmse:[18,26],labb:["Normala prover.","Blodprover utan fynd."],
+    mr:["Vidgade ventriklar utan motsvarande atrofi. Trång konvexitet.","Stora ventriklar i förhållande till hjärnvolymen."],
+    gang:["Bredbent, 'magnetisk' gång – fötterna klibbar fast.","Småstegad gång, vänder med många steg."],
+    anh:["Gångproblemen kom först, sedan urinläckaget, sedan glömskan.","Klassisk trio: gå, kissa, glömma."],
+    expl:"Triaden gångrubbning, urininkontinens och kognitiv svikt + stora ventriklar – NPH. Behandlingsbart med shunt!"},
+  dep:{name:"Depression",age:[60,85],
+    intro:["Nedstämd, sover dåligt och har tappat aptiten. 'Jag minns ingenting!'","Klagar högljutt på sitt minne men klarar vardagen. Gråter ofta.","Sedan en nära anhörigs bortgång har allt blivit svårt. 'Jag orkar inte tänka.'"],
+    klocka:["Klockan perfekt ritad.","Normal klocka, men patienten säger 'det blev nog fel'."],
+    mmse:[23,29],labb:["Normala blodprover.","Inga avvikelser i prover."],
+    mr:["Åldersadekvat. Inget som förklarar besvären.","Normal MR för åldern."],
+    gang:["Normal gång, men hängigt och tungt kroppsspråk.","Ingen motorisk påverkan. Svarar ofta 'vet inte'."],
+    anh:["Började för några månader sedan efter en förlust. Snabb start.","Tydligt sänkt stämning och tillbakadragen."],
+    expl:"Snabbt påkommen, nedstämdhet och 'vet inte'-svar med överdriven oro för minnet men relativt normala tester – depression (pseudodemens)."},
+  delir:{name:"Delirium",age:[65,92],
+    intro:["Blev förvirrad för två dagar sedan. Har feber och illaluktande urin.","Akut förvirrad, ser skuggor, rastlös på natten. Hög temperatur.","Klarade sig själv förut. Sedan i går vet patienten inte var den är."],
+    klocka:["Kan inte hålla uppmärksamheten, ritar fladdrigt.","Klockan går inte att genomföra – tappar tråden."],
+    mmse:[8,20],labb:["CRP 140, vita blodkroppar höga, positiv urinsticka.","Feber, förhöjt CRP och bakterier i urinen."],
+    mr:["Ingen ny förändring – inte ens nödvändig här.","Normal för åldern – ingen akut förklaring."],
+    gang:["Orolig, febrig, plockar i sängkläderna.","Fluktuerande medvetande, tydlig oro."],
+    anh:["Helt blixtsnabbt – förra veckan var patienten pigg!","Debut över ett par dygn."],
+    expl:"Akut debut över dagar, fluktuerande medvetande och infektionstecken – delirium (här pga urinvägsinfektion). Behandla orsaken!"},
+  metab:{name:"Reversibel orsak (B12/sköldkörtel)",short:"Reversibel orsak",age:[55,84],
+    intro:["Trött, frusen och trög. Har myrkrypningar i fötterna.","Vegetarian i många år. Domningar och glömska.","Trött, viktuppgång, torr hud och 'dimma' i huvudet."],
+    klocka:["Långsam men korrekt ritad klocka.","Klockan klar, men tar lång tid."],
+    mmse:[19,27],labb:["B12 mycket lågt, homocystein förhöjt.","TSH kraftigt förhöjt, T4 lågt."],
+    mr:["Normal eller lätt åldersatrofi.","Ospecifika, lätta förändringar."],
+    gang:["Lätt ataktisk gång, nedsatt vibrationssinne.","Långsamma reflexer och kall, torr hud."],
+    anh:["Smygande trötthet i ett halvår, sämre ork.","Har tappat energi och blivit långsam."],
+    expl:"Låg B12 eller hög TSH kan ge kognitiv svikt som går att behandla. Kolla alltid blodprover – här finns ett botemedel!"},
+  normal:{name:"Normalt åldrande",age:[58,82],
+    intro:["'Jag glömmer var jag lagt nycklarna!' Klarar allt annat.","Orolig för Alzheimer efter att ha glömt ett namn. Fortfarande aktiv.","Friskare än de flesta, men kommer på grannens inrådan."],
+    klocka:["Perfekt klocka.","Klockan utan anmärkning."],
+    mmse:[27,30],labb:["Normala prover.","Inga avvikelser."],
+    mr:["Normal MR för åldern.","Inga relevanta fynd."],
+    gang:["Spänstig, normal gång.","Normal undersökning."],
+    anh:["Familjen märker ingenting. Patienten sköter ekonomin själv.","Inga funktionsnedsättningar i vardagen."],
+    expl:"Normala tester och inga funktionsbortfall – normalt åldrande / subjektiv glömska. Lugna och lämna hem!"}
+};
+const VAGUE=["Kommer för minnesutredning. Kan inte riktigt säga varför.","Remiss: 'Utreda kognitiv svikt?' Ingen vidare information.","Patienten vet inte varför den är här och ser sig förvirrat omkring."];
+const KEYS=Object.keys(DX);
+const TESTS=[
+  {id:"klocka",label:"Klocktest",icon:"🕒",cost:2},
+  {id:"mmse",label:"MMSE",icon:"📝",cost:3},
+  {id:"labb",label:"Blod & urin",icon:"🧪",cost:3},
+  {id:"mr",label:"MR hjärna",icon:"🧠",cost:5},
+  {id:"gang",label:"Gång & status",icon:"🚶",cost:2},
+  {id:"anh",label:"Fråga anhörig",icon:"👪",cost:2}
+];
+const FEM=["Birgit","Margareta","Ingrid","Gerd","Britt","Gun","Elsie","Karin","Siv","Ulla","Maj-Britt","Greta"];
+const MAN=["Gunnar","Sten","Lennart","Bengt","Rolf","Åke","Sture","Folke","Stig","Nils","Evert","Ove"];
+const LAST=["Andersson","Johansson","Lindgren","Nilsson","Berg","Holm","Sjöberg","Öhman","Lund","Ek","Strömberg","Falk"];
+const NEWS=[
+  "📢 Kaffeautomaten på plan 2 är åter ur funktion.","📢 Hittegods: en rullator, en ensam toffel och en tårta.",
+  "📢 Dr Svensson ombedes ringa receptionen. Igen.","📢 Påminnelse: Handsprit är din vän.",
+  "📢 Dagens lunch: fiskgratäng. Ja, igen.","📢 Någon har ställt en gran i hissen. God jul!",
+  "📢 Städning på plan 3 – gå inte på det våta golvet!","📢 Patient söker sina glasögon. De sitter i pannan.",
+  "📢 Larm: Kön till minnesmottagningen växer!","📢 Fikarummet: lussekatter finns kvar. Fråga inte hur länge."
+];
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- ljud ---------- */
+let muted=false,actx=null;
+function beep(f,d,type="sine",v=.15,delay=0){
+  if(muted)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+delay;
+    o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+const sndOk=()=>{beep(660,.12,"triangle");beep(880,.2,"triangle",.15,.1)};
+const sndBad=()=>{beep(150,.35,"sawtooth",.12)};
+const sndUp=()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.15,"square",.08,i*.1))};
+const sndTest=()=>beep(520,.07,"square",.06);
+const sndOver=()=>{[392,330,262,196].forEach((f,i)=>beep(f,.3,"sawtooth",.1,i*.25))};
+
+/* ---------- state ---------- */
+const store={get(){try{return +localStorage.getItem("glomsta_hi")||0}catch(e){return 0}},set(v){try{localStorage.setItem("glomsta_hi",v)}catch(e){}}};
+let S,loop=null,hi=store.get();
+function reset(){S={score:0,level:1,hearts:3,streak:0,bestStreak:0,correct:0,total:0,p:null,time:0,max:0,running:false,last:null,pend:{}}}
+reset();
+
+/* ---------- byggen ---------- */
+const dxgrid=$("dxgrid");
+KEYS.forEach((k,i)=>{
+  const b=document.createElement("button");
+  b.innerHTML=`<kbd>${i+1}</kbd>${DX[k].short||DX[k].name}`;
+  b.dataset.k=k;b.onclick=()=>answer(k);dxgrid.appendChild(b);
+});
+const testsEl=$("tests");
+TESTS.forEach(t=>{
+  const b=document.createElement("button");
+  b.id="t_"+t.id;b.innerHTML=`${t.icon} ${t.label}<small>svarstid ${t.cost} s</small>`;
+  b.onclick=()=>doTest(t.id);testsEl.appendChild(b);
+});
+$("hiStart").textContent=hi;
+
+function newPatient(){
+  let k;do{k=pick(KEYS)}while(k===S.last&&KEYS.length>1);
+  S.last=k;
+  const d=DX[k],young=Math.random()<.12,age=young?rand(42,58):rand(Math.max(d.age[0],62),d.age[1]),fem=Math.random()<.5;
+  const vague=Math.random()<Math.min(.7,(S.level-1)*.12);
+  const p={
+    key:k,age,fem,name:pick(fem?FEM:MAN)+" "+pick(LAST),
+    skin:pick(["#f2cfae","#eec19b","#e5b48a"]),hair:pick(["#6b4a2f","#3b2a1d","#a8794a"]),
+    shirt:pick(["#8ec5e8","#b9e0c0","#f3c9d5","#d9d2f0","#f6e2a6"]),glasses:Math.random()<.4,must:!fem&&Math.random()<.45,
+    intro:vague?pick(VAGUE):pick(d.intro),
+    f:{klocka:pick(d.klocka),mmse:"Resultat "+rand(d.mmse[0],d.mmse[1])+"/30 poäng.",labb:pick(d.labb),mr:pick(d.mr),gang:pick(d.gang),anh:pick(d.anh)},
+    shown:new Set(),wrong:new Set()
+  };
+  S.p=p;
+  S.max=Math.max(21,48-(S.level-1)*3);S.time=S.max;S.pend={};
+  setFace(0);
+  $("pName").textContent="📋 "+p.name;$("pAge").textContent=p.age+" år";
+  $("bubble").textContent="“"+p.intro+"”";
+  S.running=true;renderChart();setBusy(true);moodLv=-1;setMood(1);
+}
+function renderChart(){
+  const ul=$("findings");ul.innerHTML="";
+  const first=document.createElement("li");first.innerHTML="<b>Anamnes:</b> "+S.p.intro;ul.appendChild(first);
+  TESTS.forEach(t=>{
+    if(S.p.shown.has(t.id)){const li=document.createElement("li");li.innerHTML=`<b>${t.icon} ${t.label}:</b> ${S.p.f[t.id]}`;ul.appendChild(li)}
+  });
+  updateTests();
+}
+function updateTests(){
+  TESTS.forEach(t=>{
+    const b=$("t_"+t.id),shown=S.p&&S.p.shown.has(t.id),left=S.pend[t.id]||0;
+    b.disabled=!S.running||shown||left>0;
+    const small=shown?"✓ utförd":left>0?"⏳ svar om "+left.toFixed(1)+" s":"svarstid "+t.cost+" s";
+    b.innerHTML=`${t.icon} ${t.label}<small>${small}</small>`;
+    b.style.background=left>0?`linear-gradient(90deg,#cfe9e9 ${(1-left/t.cost)*100}%,#f3f3f3 0)`:"";
+  });
+}
+function setBusy(on){
+  document.querySelectorAll("#dxgrid button").forEach(b=>{
+    const w=S.p&&S.p.wrong.has(b.dataset.k);
+    b.disabled=!on||!!w;b.classList.toggle("x",!!w);
+  });
+  updateTests();
+}
+function doTest(id){
+  if(!S.running||S.pend[id]>0||S.p.shown.has(id))return;
+  const t=TESTS.find(x=>x.id===id);
+  S.pend[id]=t.cost;sndTest();
+  updateTests();
+}
+function floatTxt(txt,el){
+  const r=el.getBoundingClientRect(),f=document.createElement("div");
+  f.className="float";f.textContent=txt;f.style.left=(r.left+r.width/2-20)+"px";f.style.top=(r.top-6)+"px";
+  document.body.appendChild(f);setTimeout(()=>f.remove(),1000);
+}
+function hearts(){return "❤️".repeat(S.hearts)+"🖤".repeat(3-S.hearts)}
+let moodLv=-1;
+const GRUMBLE=[null,null,"Hallå? Hur länge ska det här ta egentligen?","Jag har inte hela dagen på mig!","NU får det banne mig vara nog!!"];
+const MUTTER=["*mumlar* Sån här service… jag går till vårdcentralen i stället!","*muttrar* Vänta, vänta, vänta… aldrig mer!","*suckar högljutt* Jag hade lika gärna kunnat vara hemma.","*mumlar* Skandal. Jag skriver till IVO!"];
+function setMood(frac){
+  const lv=frac>.6?0:frac>.4?1:frac>.25?2:frac>.1?3:4;
+  if(lv===moodLv)return;
+  moodLv=lv;
+  const ftd=S.p.key==="ftd"; /* frontallobsdemens: apatisk, blir aldrig arg */
+  setFace(ftd?"flat":lv);
+  $("patient").dataset.m=ftd?0:lv;
+  if(!ftd&&GRUMBLE[lv])$("bubble").textContent="“"+GRUMBLE[lv]+"”";
+}
+function setFace(st){$("patient").innerHTML=portrait(S.p,st)}
+function portrait(p,st){
+  const lv=typeof st==="number"?st:(st==="sour"?3:-1),young=p.age<60,hair=young?p.hair:"#e6e6ee",skin=p.skin;
+  const red=[0,0,.06,.18,.32][lv]||0;
+  const tilt=st==="happy"?-2:st==="flat"?0:[-1,0,2,4,6][lv];
+  const bw=st==="happy"||st==="flat"?3:3+lv*.4;
+  let mouth;
+  if(st==="happy")mouth='<path d="M38 59 Q50 74 62 59Z" fill="#fff" stroke="#7a2a2a" stroke-width="2"/>';
+  else if(st==="flat"||lv===1)mouth='<path d="M42 64 L58 64" stroke="#7a2a2a" stroke-width="2.5" stroke-linecap="round"/>';
+  else if(lv===0)mouth='<path d="M40 61 Q50 68 60 61" fill="none" stroke="#7a2a2a" stroke-width="2.5" stroke-linecap="round"/>';
+  else if(lv===2)mouth='<path d="M40 65 Q50 61 60 65" fill="none" stroke="#7a2a2a" stroke-width="2.5" stroke-linecap="round"/>';
+  else if(lv===3)mouth='<path d="M38 67 Q50 56 62 67" fill="none" stroke="#7a2a2a" stroke-width="3" stroke-linecap="round"/>';
+  else mouth='<ellipse cx="50" cy="65" rx="10" ry="8" fill="#5a1414"/><rect x="42" y="57.5" width="16" height="4" fill="#fff"/>';
+  const ry=lv===4?3:4.2;
+  let hairSvg;
+  if(p.fem)hairSvg=`<path d="M23 56 Q16 12 50 12 Q84 12 77 56 Q75 30 50 27 Q25 30 23 56Z" fill="${hair}"/>${young?"":`<circle cx="50" cy="11" r="8" fill="${hair}"/>`}`;
+  else if(young)hairSvg=`<path d="M25 44 Q22 12 50 12 Q78 12 75 44 Q70 26 50 26 Q30 26 25 44Z" fill="${hair}"/>`;
+  else hairSvg=`<ellipse cx="27.5" cy="42" rx="4.5" ry="10" fill="${hair}"/><ellipse cx="72.5" cy="42" rx="4.5" ry="10" fill="${hair}"/><path d="M38 21 Q50 15 62 21" stroke="${hair}" stroke-width="2" fill="none"/>`;
+  const wr=young?"":'<g stroke="rgba(90,50,30,.3)" stroke-width="1.2" fill="none"><path d="M36 28 Q50 25 64 28"/><path d="M38 32 Q50 30 62 32"/><path d="M32 52 Q31 58 35 63"/><path d="M68 52 Q69 58 65 63"/><path d="M34 44 L30 43"/><path d="M66 44 L70 43"/></g>';
+  const gl=p.glasses?'<g fill="rgba(255,255,255,.25)" stroke="#333" stroke-width="1.6"><circle cx="41" cy="46" r="8"/><circle cx="59" cy="46" r="8"/><path d="M49 46 L51 46" fill="none"/></g>':"";
+  const mu=p.must?`<path d="M40 58 Q50 53 60 58 Q50 61 40 58Z" fill="${young?hair:"#ddd"}"/>`:"";
+  const mark=(lv>=3)?'<text x="70" y="20" font-size="18">💢</text>':"";
+  return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 110 Q12 78 50 76 Q88 78 90 110Z" fill="${p.shirt}"/><path d="M40 78 L50 90 L60 78Z" fill="#fff"/>
+  <rect x="43" y="68" width="14" height="12" fill="${skin}"/>
+  <circle cx="26" cy="48" r="4.5" fill="${skin}"/><circle cx="74" cy="48" r="4.5" fill="${skin}"/>
+  <ellipse cx="50" cy="46" rx="24" ry="28" fill="${skin}"/>
+  <ellipse cx="50" cy="46" rx="24" ry="28" fill="#e0301c" opacity="${red}"/>
+  ${hairSvg}${wr}
+  <path d="M50 47 L47 57 Q50 59 53 57" stroke="rgba(90,50,30,.45)" stroke-width="1.6" fill="none"/>
+  <ellipse cx="41" cy="46" rx="5" ry="${ry}" fill="#fff"/><ellipse cx="59" cy="46" rx="5" ry="${ry}" fill="#fff"/>
+  <circle cx="${st==="flat"?43:41}" cy="46" r="2.2" fill="#2b2b2b"/><circle cx="${st==="flat"?61:59}" cy="46" r="2.2" fill="#2b2b2b"/>
+  ${gl}
+  <path d="M32 ${37-tilt} L46 ${37+tilt}" stroke="${young?hair:"#d4d4dc"}" stroke-width="${bw}" stroke-linecap="round"/>
+  <path d="M68 ${37-tilt} L54 ${37+tilt}" stroke="${young?hair:"#d4d4dc"}" stroke-width="${bw}" stroke-linecap="round"/>
+  ${mu}${mouth}${mark}</svg>`;
+}
+function addHall(p){
+  const l=$("hallList");const e=l.querySelector(".empty");if(e)e.remove();
+  const d=document.createElement("div");d.className="pt";
+  d.innerHTML=`<div class="pa">${portrait(p,"happy")}</div><div><b>${p.name}</b><br><small>${p.age} år</small><div class="pd">${DX[p.key].name}</div></div>`;
+  l.prepend(d);
+}
+function updateHud(){
+  $("sScore").textContent=S.score;$("sLevel").textContent=S.level;
+  $("sCombo").textContent=S.streak;$("sHearts").textContent=hearts();
+  const frac=Math.max(0,S.time/S.max),bar=$("bar");
+  if(S.running&&S.p)setMood(frac);
+  bar.style.width=frac*100+"%";
+  bar.style.background=frac>.5?"var(--green)":frac>.25?"var(--amber)":"var(--red)";
+  $("timeTxt").textContent=Math.max(0,S.time).toFixed(1)+" s";
+}
+function tick(){
+  if(!S.running)return;
+  S.time-=.1;
+  let ch=false,done=false;
+  for(const id in S.pend){
+    if(S.pend[id]>0){
+      ch=true;S.pend[id]-=.1;
+      if(S.pend[id]<=.05){S.pend[id]=0;S.p.shown.add(id);done=true}
+    }
+  }
+  if(done){sndOk();renderChart()}else if(ch)updateTests();
+  updateHud();
+  if(S.time<=0)answer(null);
+}
+
+function answer(k){
+  if(!S.running)return;
+  /* fel diagnos: -2 s, -50 poäng, knappen låses, patienten är kvar */
+  if(k!==null&&k!==S.p.key){
+    const btn=document.querySelector(`#dxgrid button[data-k="${k}"]`);
+    S.p.wrong.add(k);S.time-=2;S.score-=50;S.streak=0;sndBad();
+    btn.disabled=true;btn.classList.add("x");floatTxt("−2 s  −50",btn);
+    const pt=$("patient");pt.classList.remove("shake");void pt.offsetWidth;pt.classList.add("shake");
+    setTimeout(()=>pt.classList.remove("shake"),500);
+    updateHud();
+    if(S.time<=0)answer(null);
+    return;
+  }
+  S.running=false;setBusy(false);
+  const p=S.p,d=DX[p.key],ok=k===p.key,timeout=k===null;
+  S.total++;
+  let delta,head,cls;
+  if(ok){
+    S.streak++;S.correct++;S.bestStreak=Math.max(S.bestStreak,S.streak);
+    delta=100+Math.round(Math.max(0,S.time)*5)+(S.streak-1)*25;
+    head="✅ Rätt diagnos!";cls="good";sndOk();
+    $("patient").className="cheer";setFace("happy");addHall(p);
+    if(S.streak%5===0&&S.hearts<3){S.hearts++}
+  }else{
+    S.streak=0;S.hearts--;
+    delta=-50;
+    head="⏰ Tiden gick ut!";cls="bad";sndBad();
+    $("patient").className="leave";
+    $("bubble").textContent="“"+(p.key==="ftd"?"…vad var det jag skulle? *vandrar iväg och tittar på en fågel*":pick(MUTTER))+"”";
+  }
+  S.score+=delta;
+  let up=false;
+  if(ok&&S.correct%3===0){S.level++;up=true}
+  updateHud();
+  const dead=S.hearts<=0;
+  const show=()=>{
+  $("fbCard").innerHTML=`
+    <h2 class="${cls}">${head}</h2>
+    <div class="pts ${cls}">${delta>0?"+":""}${delta} poäng</div>
+    ${ok?"":"<p>Patienten gick hem utan diagnos.</p>"}
+    <p>Rätt svar: <b>${d.name}</b></p>
+    <p>${d.expl}</p>
+    ${up?`<p><b>🎉 Nivå ${S.level}!</b> Kortare tid och luddigare remisser.</p>`:""}
+    ${!ok&&!dead?`<p>${hearts()} – var försiktig, licensen hänger på en skör tråd.</p>`:""}
+    ${ok&&S.streak>0&&S.streak%5===0?"<p>💚 Fem i rad – du får tillbaka ett hjärta (om något saknades).</p>":""}
+    <button class="btn" id="nextBtn">${dead?"Gå vidare ▶":"Nästa patient ▶"}</button>`;
+  $("fbO").classList.add("show");
+  $("nextBtn").onclick=()=>{$("fbO").classList.remove("show");$("patient").className="";dead?gameOver():newPatient()};
+  $("nextBtn").focus();
+  if(up)setTimeout(sndUp,400);
+  };
+  if(timeout)setTimeout(show,2200);else show();
+}
+function gameOver(){
+  sndOver();
+  const nh=S.score>hi;
+  if(nh){hi=S.score;store.set(hi)}
+  const rank=S.score<0?"Städpersonal":S.score<500?"Läkarstudent":S.score<1500?"Underläkare":S.score<3000?"Specialistläkare":"Överläkare & minnesgeni";
+  $("goCard").innerHTML=`
+    <div class="big">🚑</div>
+    <h2 class="bad">Sjukhusledningen har kallat till samtal</h2>
+    <p>För många arga patienter lämnade mottagningen – Socialstyrelsen drar in din legitimation och du eskorteras ut förbi receptionen.</p>
+    <ul>
+      <li>Slutpoäng: <b>${S.score}</b> ${nh?"🏆 <b>NYTT REKORD!</b>":`(rekord: ${hi})`}</li>
+      <li>Rätt diagnostiserade: <b>${S.correct}</b> av ${S.total} patienter</li>
+      <li>Längsta svit: <b>${S.bestStreak}</b> · Nivå: <b>${S.level}</b></li>
+      <li>Titel: <b>${rank}</b></li>
+    </ul>
+    <button class="btn" id="againBtn">Försök igen ▶</button>`;
+  $("goO").classList.add("show");
+  $("againBtn").onclick=start;$("againBtn").focus();
+}
+function start(){
+  $("startO").classList.remove("show");$("goO").classList.remove("show");$("fbO").classList.remove("show");
+  $("patient").className="";
+  reset();$("hallList").innerHTML='<p class="empty">Ingen än – dags att jobba!</p>';updateHud();newPatient();
+  clearInterval(loop);loop=setInterval(tick,100);
+}
+$("startBtn").onclick=start;
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    const n=$("nextBtn");
+    if($("fbO").classList.contains("show")&&n){e.preventDefault();n.click()}
+    return;
+  }
+  const i=parseInt(e.key,10);
+  if(i>=1&&i<=KEYS.length&&S.running&&!S.p.wrong.has(KEYS[i-1]))answer(KEYS[i-1]);
+});
+let ni=0;
+setInterval(()=>{
+  const t=$("ticker");t.style.opacity=0;
+  setTimeout(()=>{t.textContent=NEWS[ni++%NEWS.length];t.style.opacity=1},400);
+},9000);
+updateHud();
+</script>
+</body>
+</html>
