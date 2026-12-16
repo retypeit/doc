@@ -236,10 +236,10 @@ function build(){
     if(!factsGot[i]) scrolls.push({i,x:CX(c)*T+3,y:r*T+2,got:false});
   });
   // fiender (glesare än tidigare)
-  E('delirium',20);E('wet',64);
+  E('delirium',20);
   E('pill',76);E('uvi',80,{y:8*T,by:8*T});E('patient',83);
   E('delirium',138);E('pill',141);E('patient',147);
-  E('pill',167);E('uvi',177,{y:7*T,by:7*T});E('wet',183);
+  E('pill',167);E('uvi',177,{y:7*T,by:7*T});
   // rörlig plattform över gapet (bredare och långsammare)
   plats.push({x:CX(129)*T,y:12*T,w:64,h:6,vx:0.5,minX:CX(129)*T,maxX:CX(132)*T});
   // skenande rollatorer
@@ -1237,7 +1237,7 @@ function drawTitle(){
   txt('GERIATRIKERN',VW/2,18,26,'#ffd23f','center');
   txt('Rond på avdelning 94',VW/2,50,10,'#fff','center');
   const L=[[S.deli0,'Delirium – stampa på den!'],[S.pill,'Polyfarmaci-pillret – sparka skalet'],[S.uvi,'UVI-bakterien – flyger'],[S.roll,'Skenande rollator – akta!'],
-           [S.wet,'Covid-virus – hoppa över!'],[S.patient,'Patient i rullstol – håll avstånd!'],[S.coffee,'Kaffe: vaken = stor doktor'],[S.bun,'Kanelbulle: fika-kraft!'],[S.mask,'Munskydd: skydd mot en smäll'],[S.chair,'Sparkcykel: hoppa på & åk (↓ av)'],[S.ammo,'Medicin: kasta med F'],[S.scroll,'Journalanteckning = lärdom']];
+           [S.patient,'Patient i rullstol – håll avstånd!'],[S.coffee,'Kaffe: vaken = stor doktor'],[S.bun,'Kanelbulle: fika-kraft!'],[S.mask,'Munskydd: skydd mot en smäll'],[S.chair,'Sparkcykel: hoppa på & åk (↓ av)'],[S.ammo,'Medicin: kasta med F'],[S.scroll,'Journalanteckning = lärdom']];
   L.forEach(([im,t],i)=>{ const col=i<6?0:1,row=i%6; const x=col?206:22,y=62+row*12.5; sprUI(im,x,y+(12-im.height)/2); txt(t,x+20,y+3,6.2,'#e8eef0'); });
   txt('Gallra läkemedelslistan, bota Arge Bertil med medicin och skriv ut patienten!',VW/2,141,6.4,'#ffe9a8','center');
   txt('◀ ▶ / A D  gå   SHIFT / X  spring   MELLANSLAG / ↑ / W  hoppa   F  kasta medicin   ↓ / S  hoppa av',VW/2,153,5.8,'#fff','center');
