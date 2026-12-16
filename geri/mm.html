@@ -96,6 +96,71 @@ main{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;padding:10px}
 #mute{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:4px 10px;font-size:18px}
 .float{position:fixed;font-weight:900;color:#fff;background:var(--red);padding:2px 8px;border-radius:8px;pointer-events:none;animation:up 1s forwards;z-index:5}
 @keyframes up{to{transform:translateY(-40px);opacity:0}}
+/* ---- mobil: allt ska få plats på en skärm ---- */
+button{touch-action:manipulation}
+@media (pointer:coarse){.dxgrid button kbd,.kb{display:none}}
+@media (max-width:600px), (max-height:500px) and (pointer:coarse){
+  body{min-height:0}
+  #app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:4px}
+  .netlify #app{padding-bottom:58px}
+  header{padding:4px 8px;gap:6px;flex-wrap:nowrap;border-radius:10px 10px 0 0}
+  .logo{display:none}
+  .stats{flex:1;flex-wrap:nowrap;gap:4px;justify-content:space-between}
+  .stat{min-width:0;padding:2px 8px;flex:1}
+  .stat b{font-size:15px;white-space:nowrap}
+  .stat span{font-size:9px;display:block}
+  #ticker{display:none}
+  #layout{flex:1;min-height:0;display:flex;flex-direction:column}
+  #hall{display:none}
+  main{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:6px}
+  #scene{flex:none;height:128px}
+  .win,.wallclock,.sign,.bed,.plant,.desk{display:none}
+  #bubble,#bubble:after{left:8px;right:104px;top:8px;bottom:auto}
+  #bubble{font-size:13px;line-height:1.3;padding:8px 10px;max-height:108px;overflow:auto}
+  #bubble:after{display:none}
+  #patient,#patient[data-m]{left:auto;right:8px;bottom:-4px}
+  #patient svg{width:88px}
+  #patient{transform:none;animation:none}
+  #patient.leave{animation:leave 1.9s ease-in forwards}
+  #patient.shake{animation:shake .5s}
+  #patient.cheer{animation:cheer .6s}
+  @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+  @keyframes cheer{40%{transform:translateY(-14px) scale(1.08)}}
+  @keyframes leave{to{transform:translateX(130px);opacity:.2}}
+  #chart{flex:1;min-height:0;padding:8px;gap:5px}
+  #chart h2{font-size:15px}
+  .timerwrap{flex:none;height:14px}
+  #timeTxt{line-height:14px;font-size:11px}
+  #findings{flex:1;min-height:0;overflow-y:auto;font-size:12.5px;gap:3px}
+  #findings li{padding:3px 7px}
+  .tests{flex:none;gap:4px}
+  .tests button{padding:5px 2px;font-size:12px;min-height:40px}
+  .tests button small{font-size:10px}
+  #dx{flex:none}
+  #dx h3{display:none}
+  .dxgrid{grid-template-columns:repeat(3,1fr);gap:4px}
+  .dxgrid button{padding:4px 3px;font-size:11.5px;min-height:40px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+  .overlay{padding:8px}
+  .card{max-height:calc(100dvh - 16px);overflow:auto;padding:14px 16px;font-size:14px}
+  .card h1{font-size:22px}.card h2{font-size:19px}.card ul{margin:8px 0}
+  .big{font-size:34px}.pts{font-size:24px}
+}
+/* liggande telefon: journal och diagnoser bredvid patienten */
+@media (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto}
+  #scene{grid-column:1;grid-row:1;height:auto}
+  #chart{grid-column:2;grid-row:1}
+  #dx{grid-column:1/-1;grid-row:2}
+  .dxgrid{grid-template-columns:repeat(5,1fr)}
+  main{grid-template-columns:2fr 3fr}
+  header{padding:2px 6px}.stat b{font-size:13px}.stat{padding:0 6px}
+  .netlify #app{padding-bottom:44px}
+  #chart h2{font-size:13px}
+  .tests{grid-template-columns:repeat(6,1fr)}
+  .tests button{min-height:38px;font-size:10px}
+  .tests button small{font-size:9px}
+  .dxgrid button{min-height:30px}
+}
 </style>
 </head>
 <body>
@@ -147,7 +212,7 @@ main{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;padding:10px}
     <li><b>Rätt diagnos</b> ger poäng, extra för snabbhet och sviter.</li>
     <li><b>Fel diagnos:</b> −2 sekunder och −50 poäng, men du kan gissa igen.</li>
     <li><b>Tiden går ut:</b> patienten går arg därifrån, du får minuspoäng och förlorar ett hjärta ❤️. Förlorar du alla tre är läkarkarriären över.</li>
-    <li>Tangentbord: <b>1–9</b> väljer diagnos, <b>Enter</b> går vidare.</li>
+    <li class="kb">Tangentbord: <b>1–9</b> väljer diagnos, <b>Enter</b> går vidare.</li>
   </ul>
   <button class="btn" id="startBtn">Öppna mottagningen ▶</button>
   <div class="note">Ett fiktivt spel för skojs skull – inte medicinsk rådgivning. Rekordet: <span id="hiStart">0</span> poäng.</div>
@@ -158,6 +223,7 @@ main{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;padding:10px}
 
 <script>
 "use strict";
+if(location.hostname.endsWith('.netlify.app'))document.documentElement.classList.add('netlify');
 const DX = {
   alz:{name:"Alzheimers sjukdom",age:[68,89],
     intro:["Anhörig: patienten upprepar samma fråga om och om igen, sedan flera år.","Har sakta blivit glömskare. Hittade inte hem från affären i går.","Glömmer nyligen inträffade samtal men minns barndomen glasklart."],
@@ -191,7 +257,7 @@ const DX = {
     gang:["Normal gång, men rastlös och vandrar runt.","Inga motoriska fynd."],
     anh:["Började för två år sedan med konstigt beteende – inte glömska.","Familjen: 'Det är inte samma person längre.' Glömskan kom sent."],
     expl:"Tidig personlighets- och beteendeförändring i relativt låg ålder, bevarat minne i början och frontal atrofi – frontotemporal demens."},
-  nph:{name:"Normaltryckshydrocefalus",age:[66,86],
+  nph:{name:"Normaltryckshydrocefalus",short:"Normaltrycks&shy;hydrocefalus",age:[66,86],
     intro:["Vinglar, kissar på sig och har blivit glömsk.","Går som om skorna var fastklistrade i golvet. Har urinläckage.","Familjen oroar sig mest för gången och inkontinensen."],
     klocka:["Psykomotoriskt långsam; klockan ofullständig.","Långsam men någorlunda OK klocka."],
     mmse:[18,26],labb:["Normala prover.","Blodprover utan fynd."],
@@ -321,6 +387,7 @@ function renderChart(){
     if(S.p.shown.has(t.id)){const li=document.createElement("li");li.innerHTML=`<b>${t.icon} ${t.label}:</b> ${S.p.f[t.id]}`;ul.appendChild(li)}
   });
   updateTests();
+  ul.scrollTop=ul.scrollHeight;
 }
 function updateTests(){
   TESTS.forEach(t=>{
