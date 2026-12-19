@@ -1,0 +1,70 @@
+{
+  "gameTitle": "Ho Ho Hell",
+  "version": "2.0",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "backgrounds": {
+    "level1": "assets/sprites/bg_level1.png",
+    "level2": "assets/sprites/bg_level2.png"
+  },
+  "sprites": {
+    "santa_l1_walk": {
+      "path": "assets/sprites/sprite_santa_l1.png",
+      "defaultFacing": "right",
+      "usage": "Level 1 idle/walk/jump (apply procedural walk-bobbing and tilt)"
+    },
+    "santa_l1_fainted": {
+      "path": "assets/sprites/sprite_santa_l1_fainted.png",
+      "defaultFacing": "right",
+      "usage": "Level 1 trap cutscene (face-down next to poisoned gingerbread cookie)"
+    },
+    "santa_l2_shirtrip": {
+      "path": "assets/sprites/sprite_santa_l2_shirtrip.png",
+      "defaultFacing": "right",
+      "usage": "Level 2 wakeup cutscene (dramatic shirt-rip transformation)"
+    },
+    "santa_l2_idle": {
+      "path": "assets/sprites/sprite_santa_l2.png",
+      "defaultFacing": "right",
+      "usage": "Level 2 & Boss combat stance/walk/jump (apply procedural walk-bobbing)"
+    },
+    "santa_l2_swing": {
+      "path": "assets/sprites/sprite_santa_l2_swing.png",
+      "defaultFacing": "right",
+      "usage": "Level 2 & Boss active baseball bat swing frame (show for ~150-200ms on attack)"
+    },
+    "zombie_kid_walk": {
+      "path": "assets/sprites/sprite_zombie_kid.png",
+      "defaultFacing": "left",
+      "usage": "Zombie kid walking/attacking (flip horizontally when moving right; tint/scale slightly for variants)"
+    },
+    "zombie_kid_hit": {
+      "path": "assets/sprites/sprite_zombie_kid_hit.png",
+      "defaultFacing": "left",
+      "usage": "Zombie kid knockback/flying through the air when hit by Santa's bat"
+    },
+    "boss_idle": {
+      "path": "assets/sprites/sprite_boss.png",
+      "defaultFacing": "left",
+      "usage": "Boss idle, walking, and Phase 3 charge (apply red tint/shake during rage charge)"
+    },
+    "boss_slam": {
+      "path": "assets/sprites/sprite_boss_slam.png",
+      "defaultFacing": "left",
+      "usage": "Boss Phase 1 rolling-pin ground slam and recovery window"
+    },
+    "boss_stunned": {
+      "path": "assets/sprites/sprite_boss_stunned.png",
+      "defaultFacing": "left",
+      "usage": "Boss Phase 3 dizzy/vulnerable state after crashing into the wall/oven"
+    }
+  },
+  "concepts": {
+    "level1_village": "assets/concepts/concept_level1_village.png",
+    "level1_trap": "assets/concepts/concept_level1_trap.png",
+    "level2_basement": "assets/concepts/concept_level2_basement.png",
+    "level2_boss": "assets/concepts/concept_level2_boss.png"
+  }
+}
