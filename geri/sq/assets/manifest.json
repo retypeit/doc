@@ -1,0 +1,2378 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-19T19:21:19.187Z",
+ "atlases": {
+  "atlas-player": {
+   "file": "atlas-player.png",
+   "width": 1916,
+   "height": 349
+  },
+  "atlas-enemies": {
+   "file": "atlas-enemies.png",
+   "width": 1428,
+   "height": 113
+  },
+  "atlas-bosses": {
+   "file": "atlas-bosses.png",
+   "width": 1586,
+   "height": 237
+  },
+  "atlas-world": {
+   "file": "atlas-world.png",
+   "width": 2014,
+   "height": 428
+  }
+ },
+ "anims": {
+  "scout.idle": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 698,
+     "y": 212,
+     "w": 116,
+     "h": 105
+    }
+   ],
+   "frameWidth": 116,
+   "frameHeight": 105,
+   "anchor": {
+    "x": 58,
+    "y": 99
+   },
+   "hitbox": {
+    "x": -25,
+    "y": -57,
+    "w": 50,
+    "h": 61
+   },
+   "scale": 0.9188118811881187,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "scout.run": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1232,
+     "y": 212,
+     "w": 152,
+     "h": 98
+    },
+    {
+     "x": 1386,
+     "y": 212,
+     "w": 152,
+     "h": 98
+    }
+   ],
+   "frameWidth": 152,
+   "frameHeight": 98,
+   "anchor": {
+    "x": 76,
+    "y": 92
+   },
+   "hitbox": {
+    "x": -33,
+    "y": -52,
+    "w": 66,
+    "h": 56
+   },
+   "scale": 0.9188118811881187,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "scout.jump": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1090,
+     "y": 212,
+     "w": 140,
+     "h": 100
+    }
+   ],
+   "frameWidth": 140,
+   "frameHeight": 100,
+   "anchor": {
+    "x": 70,
+    "y": 98
+   },
+   "hitbox": {
+    "x": -31,
+    "y": -58,
+    "w": 61,
+    "h": 58
+   },
+   "scale": 0.9188118811881187,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "scout.attack": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 816,
+     "y": 212,
+     "w": 140,
+     "h": 104
+    }
+   ],
+   "frameWidth": 140,
+   "frameHeight": 104,
+   "anchor": {
+    "x": 70,
+    "y": 98
+   },
+   "hitbox": {
+    "x": -31,
+    "y": -56,
+    "w": 61,
+    "h": 60
+   },
+   "scale": 0.9188118811881187,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "scout.roll": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1540,
+     "y": 212,
+     "w": 110,
+     "h": 95
+    }
+   ],
+   "frameWidth": 110,
+   "frameHeight": 95,
+   "anchor": {
+    "x": 55,
+    "y": 89
+   },
+   "hitbox": {
+    "x": -24,
+    "y": -51,
+    "w": 48,
+    "h": 55
+   },
+   "scale": 0.9188118811881187,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "scout.hurt": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 958,
+     "y": 212,
+     "w": 130,
+     "h": 103
+    }
+   ],
+   "frameWidth": 130,
+   "frameHeight": 103,
+   "anchor": {
+    "x": 65,
+    "y": 97
+   },
+   "hitbox": {
+    "x": -29,
+    "y": -55,
+    "w": 57,
+    "h": 59
+   },
+   "scale": 0.9188118811881187,
+   "fps": 0,
+   "loop": true,
+   "facing": "left"
+  },
+  "scout.recover": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1652,
+     "y": 212,
+     "w": 138,
+     "h": 80
+    }
+   ],
+   "frameWidth": 138,
+   "frameHeight": 80,
+   "anchor": {
+    "x": 69,
+    "y": 74
+   },
+   "hitbox": {
+    "x": -30,
+    "y": -42,
+    "w": 60,
+    "h": 46
+   },
+   "scale": 0.9188118811881187,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "naut.idle": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1432,
+     "y": 2,
+     "w": 184,
+     "h": 163
+    }
+   ],
+   "frameWidth": 184,
+   "frameHeight": 163,
+   "anchor": {
+    "x": 92,
+    "y": 155
+   },
+   "hitbox": {
+    "x": -45,
+    "y": -113,
+    "w": 90,
+    "h": 119
+   },
+   "scale": 0.9257861635220125,
+   "fps": 0,
+   "loop": true,
+   "facing": "left"
+  },
+  "naut.walk": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 2,
+     "y": 212,
+     "w": 156,
+     "h": 135
+    },
+    {
+     "x": 160,
+     "y": 212,
+     "w": 156,
+     "h": 135
+    }
+   ],
+   "frameWidth": 156,
+   "frameHeight": 135,
+   "anchor": {
+    "x": 78,
+    "y": 127
+   },
+   "hitbox": {
+    "x": -38,
+    "y": -92,
+    "w": 76,
+    "h": 98
+   },
+   "scale": 0.9257861635220125,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "naut.booster": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1290,
+     "y": 2,
+     "w": 140,
+     "h": 164
+    }
+   ],
+   "frameWidth": 140,
+   "frameHeight": 164,
+   "anchor": {
+    "x": 70,
+    "y": 162
+   },
+   "hitbox": {
+    "x": -34,
+    "y": -120,
+    "w": 68,
+    "h": 120
+   },
+   "scale": 0.9257861635220125,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "naut.claw": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 930,
+     "y": 2,
+     "w": 170,
+     "h": 187
+    }
+   ],
+   "frameWidth": 170,
+   "frameHeight": 187,
+   "anchor": {
+    "x": 85,
+    "y": 179
+   },
+   "hitbox": {
+    "x": -42,
+    "y": -131,
+    "w": 83,
+    "h": 137
+   },
+   "scale": 0.9257861635220125,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "naut.shoot": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1102,
+     "y": 2,
+     "w": 186,
+     "h": 165
+    }
+   ],
+   "frameWidth": 186,
+   "frameHeight": 165,
+   "anchor": {
+    "x": 93,
+    "y": 157
+   },
+   "hitbox": {
+    "x": -46,
+    "y": -115,
+    "w": 91,
+    "h": 121
+   },
+   "scale": 0.9257861635220125,
+   "fps": 0,
+   "loop": true,
+   "facing": "right",
+   "points": {
+    "muzzle": {
+     "x": 91,
+     "y": -74.5
+    }
+   }
+  },
+  "naut.block": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1774,
+     "y": 2,
+     "w": 140,
+     "h": 143
+    }
+   ],
+   "frameWidth": 140,
+   "frameHeight": 143,
+   "anchor": {
+    "x": 70,
+    "y": 135
+   },
+   "hitbox": {
+    "x": -34,
+    "y": -98,
+    "w": 68,
+    "h": 104
+   },
+   "scale": 0.9257861635220125,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "naut.damaged": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 1618,
+     "y": 2,
+     "w": 154,
+     "h": 146
+    }
+   ],
+   "frameWidth": 154,
+   "frameHeight": 146,
+   "anchor": {
+    "x": 77,
+    "y": 138
+   },
+   "hitbox": {
+    "x": -38,
+    "y": -101,
+    "w": 75,
+    "h": 107
+   },
+   "scale": 0.9257861635220125,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "naut.break": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 318,
+     "y": 212,
+     "w": 188,
+     "h": 130
+    },
+    {
+     "x": 508,
+     "y": 212,
+     "w": 188,
+     "h": 130
+    }
+   ],
+   "frameWidth": 188,
+   "frameHeight": 130,
+   "anchor": {
+    "x": 94,
+    "y": 122
+   },
+   "hitbox": {
+    "x": -46,
+    "y": -89,
+    "w": 92,
+    "h": 95
+   },
+   "scale": 0.9257861635220125,
+   "fps": 6,
+   "loop": false,
+   "facing": "right"
+  },
+  "transform.f": {
+   "atlas": "atlas-player",
+   "frames": [
+    {
+     "x": 2,
+     "y": 2,
+     "w": 230,
+     "h": 208
+    },
+    {
+     "x": 234,
+     "y": 2,
+     "w": 230,
+     "h": 208
+    },
+    {
+     "x": 466,
+     "y": 2,
+     "w": 230,
+     "h": 208
+    },
+    {
+     "x": 698,
+     "y": 2,
+     "w": 230,
+     "h": 208
+    }
+   ],
+   "frameWidth": 230,
+   "frameHeight": 208,
+   "anchor": {
+    "x": 115,
+    "y": 200
+   },
+   "hitbox": {
+    "x": -79,
+    "y": -157,
+    "w": 158,
+    "h": 163
+   },
+   "scale": 0.7483870967741936,
+   "fps": 8,
+   "loop": false,
+   "facing": "right",
+   "frameScales": [
+    0.7483870967741936,
+    0.7629139072847683,
+    0.7437837837837837,
+    0.7215686274509804
+   ]
+  },
+  "walkingApple.walk": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 822,
+     "y": 2,
+     "w": 82,
+     "h": 85
+    },
+    {
+     "x": 906,
+     "y": 2,
+     "w": 82,
+     "h": 85
+    }
+   ],
+   "frameWidth": 82,
+   "frameHeight": 85,
+   "anchor": {
+    "x": 41,
+    "y": 80
+   },
+   "hitbox": {
+    "x": -28,
+    "y": -62,
+    "w": 55,
+    "h": 65
+   },
+   "scale": 0.8691358024691359,
+   "fps": 6,
+   "loop": true,
+   "facing": "right"
+  },
+  "scrapSquig.walk": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 366,
+     "y": 2,
+     "w": 122,
+     "h": 89
+    }
+   ],
+   "frameWidth": 122,
+   "frameHeight": 89,
+   "anchor": {
+    "x": 61,
+    "y": 84
+   },
+   "hitbox": {
+    "x": -45,
+    "y": -56,
+    "w": 89,
+    "h": 59
+   },
+   "scale": 0.7529411764705882,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "scrapSquig.shell": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 600,
+     "y": 2,
+     "w": 112,
+     "h": 85
+    }
+   ],
+   "frameWidth": 112,
+   "frameHeight": 85,
+   "anchor": {
+    "x": 56,
+    "y": 80
+   },
+   "hitbox": {
+    "x": -41,
+    "y": -54,
+    "w": 81,
+    "h": 57
+   },
+   "scale": 0.7529411764705882,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "grotGunner.idle": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 490,
+     "y": 2,
+     "w": 108,
+     "h": 89
+    }
+   ],
+   "frameWidth": 108,
+   "frameHeight": 89,
+   "anchor": {
+    "x": 54,
+    "y": 84
+   },
+   "hitbox": {
+    "x": -37,
+    "y": -65,
+    "w": 73,
+    "h": 68
+   },
+   "scale": 0.9788235294117648,
+   "fps": 0,
+   "loop": true,
+   "facing": "right",
+   "points": {
+    "muzzle": {
+     "x": 52,
+     "y": -39.5
+    }
+   }
+  },
+  "appleBat.fly": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 990,
+     "y": 2,
+     "w": 180,
+     "h": 81
+    }
+   ],
+   "frameWidth": 180,
+   "frameHeight": 81,
+   "anchor": {
+    "x": 90,
+    "y": 79
+   },
+   "hitbox": {
+    "x": -62,
+    "y": -62,
+    "w": 123,
+    "h": 62
+   },
+   "scale": 0.7480519480519481,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "appleBatAlt.fly": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 1172,
+     "y": 2,
+     "w": 154,
+     "h": 70
+    }
+   ],
+   "frameWidth": 154,
+   "frameHeight": 70,
+   "anchor": {
+    "x": 77,
+    "y": 68
+   },
+   "hitbox": {
+    "x": -53,
+    "y": -53,
+    "w": 105,
+    "h": 53
+   },
+   "scale": 0.8727272727272728,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "shieldOrc.idle": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 2,
+     "y": 2,
+     "w": 120,
+     "h": 109
+    }
+   ],
+   "frameWidth": 120,
+   "frameHeight": 109,
+   "anchor": {
+    "x": 60,
+    "y": 104
+   },
+   "hitbox": {
+    "x": -41,
+    "y": -81,
+    "w": 81,
+    "h": 84
+   },
+   "scale": 1.158095238095238,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "slagThrower.idle": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 262,
+     "y": 2,
+     "w": 102,
+     "h": 90
+    }
+   ],
+   "frameWidth": 102,
+   "frameHeight": 90,
+   "anchor": {
+    "x": 51,
+    "y": 85
+   },
+   "hitbox": {
+    "x": -35,
+    "y": -66,
+    "w": 69,
+    "h": 69
+   },
+   "scale": 1.1162790697674418,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "cannonGrot.idle": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 1328,
+     "y": 2,
+     "w": 98,
+     "h": 67
+    }
+   ],
+   "frameWidth": 98,
+   "frameHeight": 67,
+   "anchor": {
+    "x": 49,
+    "y": 63
+   },
+   "hitbox": {
+    "x": -33,
+    "y": -48,
+    "w": 66,
+    "h": 50
+   },
+   "scale": 1.3206349206349206,
+   "fps": 0,
+   "loop": true,
+   "facing": "right",
+   "points": {
+    "muzzle": {
+     "x": 47,
+     "y": -29.5
+    }
+   }
+  },
+  "bombDrone.fly": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 714,
+     "y": 2,
+     "w": 106,
+     "h": 85
+    }
+   ],
+   "frameWidth": 106,
+   "frameHeight": 85,
+   "anchor": {
+    "x": 53,
+    "y": 83
+   },
+   "hitbox": {
+    "x": -36,
+    "y": -65,
+    "w": 71,
+    "h": 65
+   },
+   "scale": 1.0271604938271606,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "waaaghGuard.idle": {
+   "atlas": "atlas-enemies",
+   "frames": [
+    {
+     "x": 124,
+     "y": 2,
+     "w": 136,
+     "h": 104
+    }
+   ],
+   "frameWidth": 136,
+   "frameHeight": 104,
+   "anchor": {
+    "x": 68,
+    "y": 99
+   },
+   "hitbox": {
+    "x": -46,
+    "y": -77,
+    "w": 92,
+    "h": 80
+   },
+   "scale": 1.28,
+   "fps": 0,
+   "loop": true,
+   "facing": "left"
+  },
+  "grotHarvester.idle": {
+   "atlas": "atlas-bosses",
+   "frames": [
+    {
+     "x": 1190,
+     "y": 2,
+     "w": 204,
+     "h": 187
+    }
+   ],
+   "frameWidth": 204,
+   "frameHeight": 187,
+   "anchor": {
+    "x": 102,
+    "y": 179
+   },
+   "hitbox": {
+    "x": -85,
+    "y": -104,
+    "w": 169,
+    "h": 110
+   },
+   "scale": 1.259016393442623,
+   "fps": 0,
+   "loop": true,
+   "facing": "left",
+   "points": {
+    "cockpit": {
+     "x": -10,
+     "y": -100
+    }
+   }
+  },
+  "forgeCrusher.idle": {
+   "atlas": "atlas-bosses",
+   "frames": [
+    {
+     "x": 510,
+     "y": 2,
+     "w": 230,
+     "h": 232
+    }
+   ],
+   "frameWidth": 230,
+   "frameHeight": 232,
+   "anchor": {
+    "x": 115,
+    "y": 224
+   },
+   "hitbox": {
+    "x": -68,
+    "y": -188,
+    "w": 136,
+    "h": 194
+   },
+   "scale": 1.2350877192982457,
+   "fps": 0,
+   "loop": true,
+   "facing": "left",
+   "points": {
+    "head": {
+     "x": 0,
+     "y": -108
+    },
+    "hammer": {
+     "x": 0,
+     "y": -108
+    }
+   }
+  },
+  "gorgaz.idle": {
+   "atlas": "atlas-bosses",
+   "frames": [
+    {
+     "x": 2,
+     "y": 2,
+     "w": 252,
+     "h": 233
+    }
+   ],
+   "frameWidth": 252,
+   "frameHeight": 233,
+   "anchor": {
+    "x": 126,
+    "y": 223
+   },
+   "hitbox": {
+    "x": -75,
+    "y": -187,
+    "w": 149,
+    "h": 195
+   },
+   "scale": 1.536,
+   "fps": 0,
+   "loop": true,
+   "facing": "left",
+   "points": {
+    "muzzle": {
+     "x": 0,
+     "y": -106.5
+    },
+    "cockpit": {
+     "x": 0,
+     "y": -106.5
+    }
+   }
+  },
+  "gorgaz.cannon": {
+   "atlas": "atlas-bosses",
+   "frames": [
+    {
+     "x": 256,
+     "y": 2,
+     "w": 252,
+     "h": 233
+    }
+   ],
+   "frameWidth": 252,
+   "frameHeight": 233,
+   "anchor": {
+    "x": 126,
+    "y": 223
+   },
+   "hitbox": {
+    "x": -75,
+    "y": -187,
+    "w": 149,
+    "h": 195
+   },
+   "scale": 1.536,
+   "fps": 0,
+   "loop": true,
+   "facing": "left",
+   "points": {
+    "muzzle": {
+     "x": 0,
+     "y": -106.5
+    }
+   }
+  },
+  "gorgaz.claw": {
+   "atlas": "atlas-bosses",
+   "frames": [
+    {
+     "x": 742,
+     "y": 2,
+     "w": 236,
+     "h": 204
+    }
+   ],
+   "frameWidth": 236,
+   "frameHeight": 204,
+   "anchor": {
+    "x": 118,
+    "y": 194
+   },
+   "hitbox": {
+    "x": -70,
+    "y": -162,
+    "w": 139,
+    "h": 170
+   },
+   "scale": 1.536,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "gorgaz.damaged": {
+   "atlas": "atlas-bosses",
+   "frames": [
+    {
+     "x": 980,
+     "y": 2,
+     "w": 208,
+     "h": 200
+    }
+   ],
+   "frameWidth": 208,
+   "frameHeight": 200,
+   "anchor": {
+    "x": 104,
+    "y": 190
+   },
+   "hitbox": {
+    "x": -61,
+    "y": -159,
+    "w": 122,
+    "h": 167
+   },
+   "scale": 1.536,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "gorgaz.destroyed": {
+   "atlas": "atlas-bosses",
+   "frames": [
+    {
+     "x": 1396,
+     "y": 2,
+     "w": 188,
+     "h": 155
+    }
+   ],
+   "frameWidth": 188,
+   "frameHeight": 155,
+   "anchor": {
+    "x": 94,
+    "y": 149
+   },
+   "hitbox": {
+    "x": -55,
+    "y": -124,
+    "w": 110,
+    "h": 128
+   },
+   "scale": 1.536,
+   "fps": 0,
+   "loop": true,
+   "facing": "right"
+  },
+  "pickup.redApple": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 2,
+     "y": 366,
+     "w": 50,
+     "h": 60
+    }
+   ],
+   "frameWidth": 50,
+   "frameHeight": 60,
+   "anchor": {
+    "x": 25,
+    "y": 58
+   },
+   "hitbox": {
+    "x": -23,
+    "y": -56,
+    "w": 46,
+    "h": 56
+   },
+   "scale": 0.6857142857142857,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "pickup.goldenApple": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1128,
+     "y": 266,
+     "w": 86,
+     "h": 74
+    }
+   ],
+   "frameWidth": 86,
+   "frameHeight": 74,
+   "anchor": {
+    "x": 43,
+    "y": 72
+   },
+   "hitbox": {
+    "x": -41,
+    "y": -70,
+    "w": 81,
+    "h": 70
+   },
+   "scale": 0.7771428571428571,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "pickup.powerCore": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 94,
+     "y": 366,
+     "w": 60,
+     "h": 59
+    }
+   ],
+   "frameWidth": 60,
+   "frameHeight": 59,
+   "anchor": {
+    "x": 30,
+    "y": 57
+   },
+   "hitbox": {
+    "x": -28,
+    "y": -55,
+    "w": 55,
+    "h": 55
+   },
+   "scale": 0.989090909090909,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "pickup.lifeSack": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 934,
+     "y": 366,
+     "w": 44,
+     "h": 50
+    }
+   ],
+   "frameWidth": 44,
+   "frameHeight": 50,
+   "anchor": {
+    "x": 22,
+    "y": 48
+   },
+   "hitbox": {
+    "x": -20,
+    "y": -46,
+    "w": 39,
+    "h": 46
+   },
+   "scale": 0.9739130434782608,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "pickup.jar": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 54,
+     "y": 366,
+     "w": 38,
+     "h": 60
+    }
+   ],
+   "frameWidth": 38,
+   "frameHeight": 60,
+   "anchor": {
+    "x": 19,
+    "y": 58
+   },
+   "hitbox": {
+    "x": -17,
+    "y": -56,
+    "w": 34,
+    "h": 56
+   },
+   "scale": 0.6857142857142857,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "proj.rottenApple": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 156,
+     "y": 366,
+     "w": 48,
+     "h": 59
+    }
+   ],
+   "frameWidth": 48,
+   "frameHeight": 59,
+   "anchor": {
+    "x": 24,
+    "y": 57
+   },
+   "hitbox": {
+    "x": -22,
+    "y": -55,
+    "w": 44,
+    "h": 55
+   },
+   "scale": 0.5818181818181818,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "proj.fireball": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1584,
+     "y": 266,
+     "w": 70,
+     "h": 63
+    }
+   ],
+   "frameWidth": 70,
+   "frameHeight": 63,
+   "anchor": {
+    "x": 35,
+    "y": 61
+   },
+   "hitbox": {
+    "x": -33,
+    "y": -59,
+    "w": 65,
+    "h": 59
+   },
+   "scale": 0.976271186440678,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "block.question": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1510,
+     "y": 266,
+     "w": 72,
+     "h": 65
+    }
+   ],
+   "frameWidth": 72,
+   "frameHeight": 65,
+   "anchor": {
+    "x": 36,
+    "y": 63
+   },
+   "hitbox": {
+    "x": -34,
+    "y": -61,
+    "w": 68,
+    "h": 61
+   },
+   "scale": 1.0491803278688525,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "fitTile": true
+  },
+  "block.crate": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 882,
+     "y": 366,
+     "w": 50,
+     "h": 50
+    }
+   ],
+   "frameWidth": 50,
+   "frameHeight": 50,
+   "anchor": {
+    "x": 25,
+    "y": 48
+   },
+   "hitbox": {
+    "x": -23,
+    "y": -46,
+    "w": 46,
+    "h": 46
+   },
+   "scale": 1.391304347826087,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "fitTile": true
+  },
+  "block.crateQ": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 980,
+     "y": 366,
+     "w": 50,
+     "h": 47
+    }
+   ],
+   "frameWidth": 50,
+   "frameHeight": 47,
+   "anchor": {
+    "x": 25,
+    "y": 45
+   },
+   "hitbox": {
+    "x": -23,
+    "y": -43,
+    "w": 46,
+    "h": 43
+   },
+   "scale": 1.4883720930232558,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "fitTile": true
+  },
+  "obj.appleBasket": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1216,
+     "y": 266,
+     "w": 68,
+     "h": 72
+    }
+   ],
+   "frameWidth": 68,
+   "frameHeight": 72,
+   "anchor": {
+    "x": 34,
+    "y": 70
+   },
+   "hitbox": {
+    "x": -32,
+    "y": -68,
+    "w": 63,
+    "h": 68
+   },
+   "scale": 0.9411764705882353,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.chainAxe": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 576,
+     "y": 266,
+     "w": 72,
+     "h": 87
+    }
+   ],
+   "frameWidth": 72,
+   "frameHeight": 87,
+   "anchor": {
+    "x": 36,
+    "y": 85
+   },
+   "hitbox": {
+    "x": -34,
+    "y": -83,
+    "w": 67,
+    "h": 83
+   },
+   "scale": 1.2337349397590363,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.gallowsAxe": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 798,
+     "y": 2,
+     "w": 132,
+     "h": 146
+    }
+   ],
+   "frameWidth": 132,
+   "frameHeight": 146,
+   "anchor": {
+    "x": 66,
+    "y": 144
+   },
+   "hitbox": {
+    "x": -64,
+    "y": -142,
+    "w": 128,
+    "h": 142
+   },
+   "scale": 1.352112676056338,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.barrel": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1422,
+     "y": 266,
+     "w": 86,
+     "h": 71
+    }
+   ],
+   "frameWidth": 86,
+   "frameHeight": 71,
+   "anchor": {
+    "x": 43,
+    "y": 69
+   },
+   "hitbox": {
+    "x": -41,
+    "y": -67,
+    "w": 82,
+    "h": 67
+   },
+   "scale": 0.8597014925373134,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.detonator": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 710,
+     "y": 266,
+     "w": 68,
+     "h": 82
+    }
+   ],
+   "frameWidth": 68,
+   "frameHeight": 82,
+   "anchor": {
+    "x": 34,
+    "y": 80
+   },
+   "hitbox": {
+    "x": -32,
+    "y": -78,
+    "w": 63,
+    "h": 78
+   },
+   "scale": 0.8205128205128205,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.fuelCanister": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 940,
+     "y": 266,
+     "w": 58,
+     "h": 75
+    }
+   ],
+   "frameWidth": 58,
+   "frameHeight": 75,
+   "anchor": {
+    "x": 29,
+    "y": 73
+   },
+   "hitbox": {
+    "x": -27,
+    "y": -71,
+    "w": 54,
+    "h": 71
+   },
+   "scale": 0.9014084507042254,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.boiler": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1380,
+     "y": 2,
+     "w": 90,
+     "h": 118
+    }
+   ],
+   "frameWidth": 90,
+   "frameHeight": 118,
+   "anchor": {
+    "x": 45,
+    "y": 116
+   },
+   "hitbox": {
+    "x": -43,
+    "y": -114,
+    "w": 85,
+    "h": 114
+   },
+   "scale": 1.0105263157894737,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.valve": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1806,
+     "y": 266,
+     "w": 52,
+     "h": 62
+    }
+   ],
+   "frameWidth": 52,
+   "frameHeight": 62,
+   "anchor": {
+    "x": 26,
+    "y": 60
+   },
+   "hitbox": {
+    "x": -24,
+    "y": -58,
+    "w": 48,
+    "h": 58
+   },
+   "scale": 0.8827586206896553,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "obj.steamPipe": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1850,
+     "y": 2,
+     "w": 136,
+     "h": 99
+    }
+   ],
+   "frameWidth": 136,
+   "frameHeight": 99,
+   "anchor": {
+    "x": 68,
+    "y": 97
+   },
+   "hitbox": {
+    "x": -66,
+    "y": -95,
+    "w": 131,
+    "h": 95
+   },
+   "scale": 0.9431578947368421,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.ladderWood": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1522,
+     "y": 2,
+     "w": 46,
+     "h": 111
+    }
+   ],
+   "frameWidth": 46,
+   "frameHeight": 111,
+   "anchor": {
+    "x": 23,
+    "y": 109
+   },
+   "hitbox": {
+    "x": -21,
+    "y": -107,
+    "w": 42,
+    "h": 107
+   },
+   "scale": 0.5981308411214953,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "verticalTile": true
+  },
+  "tile.ladderRust": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 650,
+     "y": 266,
+     "w": 58,
+     "h": 84
+    }
+   ],
+   "frameWidth": 58,
+   "frameHeight": 84,
+   "anchor": {
+    "x": 29,
+    "y": 82
+   },
+   "hitbox": {
+    "x": -27,
+    "y": -80,
+    "w": 53,
+    "h": 80
+   },
+   "scale": 0.8,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "verticalTile": true
+  },
+  "tile.ladderMetal": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1472,
+     "y": 2,
+     "w": 48,
+     "h": 114
+    }
+   ],
+   "frameWidth": 48,
+   "frameHeight": 114,
+   "anchor": {
+    "x": 24,
+    "y": 112
+   },
+   "hitbox": {
+    "x": -22,
+    "y": -110,
+    "w": 43,
+    "h": 110
+   },
+   "scale": 0.5818181818181818,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "verticalTile": true
+  },
+  "tile.chain": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 780,
+     "y": 266,
+     "w": 18,
+     "h": 82
+    }
+   ],
+   "frameWidth": 18,
+   "frameHeight": 82,
+   "anchor": {
+    "x": 9,
+    "y": 80
+   },
+   "hitbox": {
+    "x": -7,
+    "y": -78,
+    "w": 13,
+    "h": 78
+   },
+   "scale": 0.8205128205128205,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "verticalTile": true
+  },
+  "tile.scrap.l": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 686,
+     "y": 366,
+     "w": 96,
+     "h": 57
+    }
+   ],
+   "frameWidth": 96,
+   "frameHeight": 57,
+   "anchor": {
+    "x": 48,
+    "y": 55
+   },
+   "hitbox": {
+    "x": -46,
+    "y": -53,
+    "w": 92,
+    "h": 53
+   },
+   "scale": 0.7245283018867924,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "left"
+   }
+  },
+  "tile.scrap.m": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 586,
+     "y": 366,
+     "w": 98,
+     "h": 57
+    }
+   ],
+   "frameWidth": 98,
+   "frameHeight": 57,
+   "anchor": {
+    "x": 49,
+    "y": 55
+   },
+   "hitbox": {
+    "x": -47,
+    "y": -53,
+    "w": 93,
+    "h": 53
+   },
+   "scale": 0.7245283018867924,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "mid"
+   }
+  },
+  "tile.scrap.r": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 784,
+     "y": 366,
+     "w": 96,
+     "h": 57
+    }
+   ],
+   "frameWidth": 96,
+   "frameHeight": 57,
+   "anchor": {
+    "x": 48,
+    "y": 55
+   },
+   "hitbox": {
+    "x": -46,
+    "y": -53,
+    "w": 92,
+    "h": 53
+   },
+   "scale": 0.7245283018867924,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "right"
+   }
+  },
+  "tile.woodPlatform": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1860,
+     "y": 266,
+     "w": 152,
+     "h": 60
+    }
+   ],
+   "frameWidth": 152,
+   "frameHeight": 60,
+   "anchor": {
+    "x": 76,
+    "y": 58
+   },
+   "hitbox": {
+    "x": -74,
+    "y": -56,
+    "w": 147,
+    "h": 56
+   },
+   "scale": 0.6857142857142857,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "3slice-auto",
+    "cap": 37
+   }
+  },
+  "tile.woodBench": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1286,
+     "y": 266,
+     "w": 134,
+     "h": 71
+    }
+   ],
+   "frameWidth": 134,
+   "frameHeight": 71,
+   "anchor": {
+    "x": 67,
+    "y": 69
+   },
+   "hitbox": {
+    "x": -65,
+    "y": -67,
+    "w": 130,
+    "h": 67
+   },
+   "scale": 0.9552238805970149,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "3slice-auto",
+    "cap": 33
+   }
+  },
+  "tile.branch": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1656,
+     "y": 266,
+     "w": 148,
+     "h": 62
+    }
+   ],
+   "frameWidth": 148,
+   "frameHeight": 62,
+   "anchor": {
+    "x": 74,
+    "y": 60
+   },
+   "hitbox": {
+    "x": -72,
+    "y": -58,
+    "w": 144,
+    "h": 58
+   },
+   "scale": 0.6620689655172414,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.branchLeafy": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 438,
+     "y": 266,
+     "w": 136,
+     "h": 87
+    }
+   ],
+   "frameWidth": 136,
+   "frameHeight": 87,
+   "anchor": {
+    "x": 68,
+    "y": 85
+   },
+   "hitbox": {
+    "x": -66,
+    "y": -83,
+    "w": 131,
+    "h": 83
+   },
+   "scale": 0.6939759036144578,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.bridge": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 206,
+     "y": 366,
+     "w": 154,
+     "h": 58
+    }
+   ],
+   "frameWidth": 154,
+   "frameHeight": 58,
+   "anchor": {
+    "x": 77,
+    "y": 56
+   },
+   "hitbox": {
+    "x": -75,
+    "y": -54,
+    "w": 149,
+    "h": 54
+   },
+   "scale": 0.7111111111111111,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "3slice-auto",
+    "cap": 37
+   }
+  },
+  "tile.bridgeBrokenL": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 142,
+     "y": 266,
+     "w": 148,
+     "h": 92
+    }
+   ],
+   "frameWidth": 148,
+   "frameHeight": 92,
+   "anchor": {
+    "x": 74,
+    "y": 90
+   },
+   "hitbox": {
+    "x": -72,
+    "y": -88,
+    "w": 143,
+    "h": 88
+   },
+   "scale": 1.018181818181818,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.bridgeBrokenR": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 292,
+     "y": 266,
+     "w": 144,
+     "h": 92
+    }
+   ],
+   "frameWidth": 144,
+   "frameHeight": 92,
+   "anchor": {
+    "x": 72,
+    "y": 90
+   },
+   "hitbox": {
+    "x": -70,
+    "y": -88,
+    "w": 139,
+    "h": 88
+   },
+   "scale": 1.018181818181818,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.spikes": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 476,
+     "y": 366,
+     "w": 108,
+     "h": 57
+    }
+   ],
+   "frameWidth": 108,
+   "frameHeight": 57,
+   "anchor": {
+    "x": 54,
+    "y": 55
+   },
+   "hitbox": {
+    "x": -52,
+    "y": -53,
+    "w": 103,
+    "h": 53
+   },
+   "scale": 0.8452830188679245,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "fitTileWidth": true
+  },
+  "tile.spikeFence": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1000,
+     "y": 266,
+     "w": 126,
+     "h": 74
+    }
+   ],
+   "frameWidth": 126,
+   "frameHeight": 74,
+   "anchor": {
+    "x": 63,
+    "y": 72
+   },
+   "hitbox": {
+    "x": -61,
+    "y": -70,
+    "w": 122,
+    "h": 70
+   },
+   "scale": 0.9142857142857143,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.lava": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 362,
+     "y": 366,
+     "w": 112,
+     "h": 57
+    }
+   ],
+   "frameWidth": 112,
+   "frameHeight": 57,
+   "anchor": {
+    "x": 56,
+    "y": 55
+   },
+   "hitbox": {
+    "x": -54,
+    "y": -53,
+    "w": 108,
+    "h": 53
+   },
+   "scale": 0.9660377358490566,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "fitTileWidth": true
+  },
+  "tile.conveyor": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1032,
+     "y": 366,
+     "w": 124,
+     "h": 46
+    }
+   ],
+   "frameWidth": 124,
+   "frameHeight": 46,
+   "anchor": {
+    "x": 62,
+    "y": 44
+   },
+   "hitbox": {
+    "x": -60,
+    "y": -42,
+    "w": 120,
+    "h": 42
+   },
+   "scale": 0.9142857142857143,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "3slice-auto",
+    "cap": 30
+   }
+  },
+  "tile.metalPlatA": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 800,
+     "y": 266,
+     "w": 138,
+     "h": 78
+    }
+   ],
+   "frameWidth": 138,
+   "frameHeight": 78,
+   "anchor": {
+    "x": 69,
+    "y": 76
+   },
+   "hitbox": {
+    "x": -67,
+    "y": -74,
+    "w": 133,
+    "h": 74
+   },
+   "scale": 0.8648648648648649,
+   "fps": 0,
+   "loop": false,
+   "facing": "right",
+   "slice": {
+    "mode": "3slice-auto",
+    "cap": 33
+   }
+  },
+  "tile.metalPlatB": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1152,
+     "y": 2,
+     "w": 138,
+     "h": 121
+    }
+   ],
+   "frameWidth": 138,
+   "frameHeight": 121,
+   "anchor": {
+    "x": 69,
+    "y": 119
+   },
+   "hitbox": {
+    "x": -67,
+    "y": -117,
+    "w": 134,
+    "h": 117
+   },
+   "scale": 0.8752136752136752,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.scaffold": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 424,
+     "y": 2,
+     "w": 138,
+     "h": 195
+    }
+   ],
+   "frameWidth": 138,
+   "frameHeight": 195,
+   "anchor": {
+    "x": 69,
+    "y": 193
+   },
+   "hitbox": {
+    "x": -67,
+    "y": -191,
+    "w": 134,
+    "h": 191
+   },
+   "scale": 0.938219895287958,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.wallA": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1570,
+     "y": 2,
+     "w": 138,
+     "h": 100
+    }
+   ],
+   "frameWidth": 138,
+   "frameHeight": 100,
+   "anchor": {
+    "x": 69,
+    "y": 98
+   },
+   "hitbox": {
+    "x": -67,
+    "y": -96,
+    "w": 133,
+    "h": 96
+   },
+   "scale": 1,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.wallB": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 2,
+     "y": 266,
+     "w": 138,
+     "h": 98
+    }
+   ],
+   "frameWidth": 138,
+   "frameHeight": 98,
+   "anchor": {
+    "x": 69,
+    "y": 96
+   },
+   "hitbox": {
+    "x": -67,
+    "y": -94,
+    "w": 134,
+    "h": 94
+   },
+   "scale": 1.0212765957446808,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "tile.wallC": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1710,
+     "y": 2,
+     "w": 138,
+     "h": 99
+    }
+   ],
+   "frameWidth": 138,
+   "frameHeight": 99,
+   "anchor": {
+    "x": 69,
+    "y": 97
+   },
+   "hitbox": {
+    "x": -67,
+    "y": -95,
+    "w": 133,
+    "h": 95
+   },
+   "scale": 1.0105263157894737,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "deco.tree": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 272,
+     "y": 2,
+     "w": 150,
+     "h": 221
+    }
+   ],
+   "frameWidth": 150,
+   "frameHeight": 221,
+   "anchor": {
+    "x": 75,
+    "y": 219
+   },
+   "hitbox": {
+    "x": -73,
+    "y": -217,
+    "w": 145,
+    "h": 217
+   },
+   "scale": 1.1797235023041475,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "deco.treeBig": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 2,
+     "y": 2,
+     "w": 268,
+     "h": 262
+    }
+   ],
+   "frameWidth": 268,
+   "frameHeight": 262,
+   "anchor": {
+    "x": 134,
+    "y": 260
+   },
+   "hitbox": {
+    "x": -132,
+    "y": -258,
+    "w": 264,
+    "h": 258
+   },
+   "scale": 1.2403100775193798,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "deco.bush": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 564,
+     "y": 2,
+     "w": 232,
+     "h": 164
+    }
+   ],
+   "frameWidth": 232,
+   "frameHeight": 164,
+   "anchor": {
+    "x": 116,
+    "y": 162
+   },
+   "hitbox": {
+    "x": -114,
+    "y": -160,
+    "w": 227,
+    "h": 160
+   },
+   "scale": 0.72,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "deco.appleBranch": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 932,
+     "y": 2,
+     "w": 218,
+     "h": 134
+    }
+   ],
+   "frameWidth": 218,
+   "frameHeight": 134,
+   "anchor": {
+    "x": 109,
+    "y": 132
+   },
+   "hitbox": {
+    "x": -107,
+    "y": -130,
+    "w": 213,
+    "h": 130
+   },
+   "scale": 0.7876923076923077,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  },
+  "deco.sign": {
+   "atlas": "atlas-world",
+   "frames": [
+    {
+     "x": 1292,
+     "y": 2,
+     "w": 86,
+     "h": 119
+    }
+   ],
+   "frameWidth": 86,
+   "frameHeight": 119,
+   "anchor": {
+    "x": 43,
+    "y": 117
+   },
+   "hitbox": {
+    "x": -41,
+    "y": -115,
+    "w": 82,
+    "h": 115
+   },
+   "scale": 0.7791304347826087,
+   "fps": 0,
+   "loop": false,
+   "facing": "right"
+  }
+ }
+}
