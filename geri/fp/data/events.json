@@ -1,0 +1,232 @@
+{
+  "acts": [
+    {
+      "act": 1,
+      "title": "Akt 1: Bara en snabb avrundning",
+      "timeRange": "14:30–14:55",
+      "intro": "14:30 – Avdelning 4, Geriatriken. Det regnar mot fönstret. Överläkaren har redan smitit till tåget. Kaffet i muggen är ljummet, men du har bara en och en halv timme kvar. Vad kan egentligen gå fel?"
+    },
+    {
+      "act": 2,
+      "title": "Akt 2: Fredags-gravitationen",
+      "timeRange": "15:00–15:35",
+      "intro": "15:00 – Klockan verkar ha stannat. Plötsligt ringer två telefoner samtidigt, en rullator blockerar dörröppningen och någon har skrivit 'AKUT?' med blyerts på whiteboarden."
+    },
+    {
+      "act": 3,
+      "title": "Akt 3: Mellan dig och cykeln",
+      "timeRange": "15:38–16:00",
+      "intro": "15:38 – 22 minuter kvar. Du kan nästan känna regnet i ansiktet och fredagstacosen i fjärran. Bara kaffet och de sista signeringarna kvar."
+    }
+  ],
+  "events": [
+    {
+      "id": "akuten-1430",
+      "act": 1,
+      "time": "14:30",
+      "zone": "akuten",
+      "title": "Akuten på linje 2",
+      "patientIndex": 0,
+      "iconIndex": 0,
+      "text": "Sjuksköterskan Karin håller fram luren. Akuten vill lägga in en 'pigg 92-åring med lite trötthet och lågt tryck – säkert bara en vanlig UVI'.",
+      "options": [
+        {
+          "label": "Begär blododling, laktat och ordentligt status – lågt tryck + ny trötthet luktar dold sepsis.",
+          "chaos": -10,
+          "caffeine": -10,
+          "score": 25,
+          "shortcut": false,
+          "flag": null,
+          "note": "Bra geriatrisk blick. UVI-spåret var ett sidospår."
+        },
+        {
+          "label": "Skriv ut lite antibiotika på telefon så tar vi resten på måndag.",
+          "chaos": 25,
+          "caffeine": 5,
+          "score": -10,
+          "shortcut": true,
+          "flag": "missed_sepsis",
+          "note": "Snabbt nu, men avdelningen kommer ringa igen innan 16:00."
+        }
+      ]
+    },
+    {
+      "id": "anhorig-1448",
+      "act": 1,
+      "time": "14:48",
+      "zone": "rum",
+      "title": "Korridorbakhållet",
+      "patientIndex": 3,
+      "iconIndex": 1,
+      "text": "På väg mot kaffet blir du stoppad av en mycket påläst anhörig: 'Varför har pappa inte fått en MR-hjärna än? Och kan du ringa min kusin i Australien, han är tandläkare?'",
+      "options": [
+        {
+          "label": "Lyssna två minuter, förklara planen konkret och boka en fast telefontid på måndag.",
+          "chaos": -5,
+          "caffeine": -10,
+          "score": 20,
+          "shortcut": false,
+          "flag": null,
+          "note": "Artigt, tydligt och tidsbegränsat."
+        },
+        {
+          "label": "Håll en 20-minuters föreläsning om åldrande hjärnor och MR-indikationer.",
+          "chaos": 20,
+          "caffeine": -25,
+          "score": 0,
+          "shortcut": true,
+          "flag": "long_lecture",
+          "note": "Mycket pedagogiskt, men nu är klockan snart 15:15."
+        }
+      ]
+    },
+    {
+      "id": "bistand-1505",
+      "act": 2,
+      "time": "15:05",
+      "zone": "journal",
+      "title": "Utskrivningen som sprack",
+      "patientIndex": 1,
+      "iconIndex": 2,
+      "text": "Biståndshandläggaren väntar på grönt ljus för hemgång, men Karin viskar att patienten på rum 6 plötsligt ser ekorrar i taket efter en nyinsatt sömntablett igår kväll.",
+      "options": [
+        {
+          "label": "Sätt ut sömntabletten, gör en snabb delirium-koll och skjut på hemgången.",
+          "chaos": 5,
+          "caffeine": -10,
+          "score": 30,
+          "shortcut": false,
+          "flag": null,
+          "note": "Klassisk geriatrisk vinst."
+        },
+        {
+          "label": "Signera ändå – han är säkert bara lite trött och sover bättre hemma.",
+          "chaos": 35,
+          "caffeine": 0,
+          "score": -20,
+          "shortcut": true,
+          "flag": "rushed_discharge",
+          "note": "Bakslag direkt. Hemtjänsten ringer inom en timme."
+        }
+      ]
+    },
+    {
+      "id": "lakemedel-1522",
+      "act": 2,
+      "time": "15:22",
+      "zone": "journal",
+      "title": "Medicinlistan från 2014",
+      "patientIndex": 2,
+      "iconIndex": 2,
+      "text": "Du öppnar en läkemedelslista med 18 preparat. Fyra står som 'insatt på prov 2014' och två motverkar varandra. Patienten har ramlat två gånger i veckan.",
+      "options": [
+        {
+          "label": "Gör en riktad läkemedelsgenomgång och sätt ut de värsta fallbovarna.",
+          "chaos": -10,
+          "caffeine": -15,
+          "score": 25,
+          "shortcut": false,
+          "flag": null,
+          "note": "Färre fallrisker och lugnare helg på avdelningen."
+        },
+        {
+          "label": "Blunda och lämna listan orörd – rör inget som inte brinner på en fredag.",
+          "chaos": 20,
+          "caffeine": 5,
+          "score": -10,
+          "shortcut": true,
+          "flag": "ignored_meds",
+          "note": "Helgens jour kommer tacka dig... inte alls."
+        }
+      ]
+    },
+    {
+      "id": "kaffe-1538",
+      "act": 3,
+      "time": "15:38",
+      "zone": "kaffe",
+      "title": "Kaffemaskinens hämnd",
+      "patientIndex": null,
+      "iconIndex": 3,
+      "text": "Maskinen blinkar ilsket rött. Någon har lämnat exakt tre millimeter bränt kaffe i kannan för att slippa brygga nytt.",
+      "options": [
+        {
+          "label": "Ta två minuter och brygg en färsk kanna. Hela expeditionen jublar tyst.",
+          "chaos": -15,
+          "caffeine": 35,
+          "score": 15,
+          "shortcut": false,
+          "flag": null,
+          "note": "Hjälteinsats för både dig och Karin."
+        },
+        {
+          "label": "Drick det tjärliknande bottenskrapet stående vid skrivaren.",
+          "chaos": 10,
+          "caffeine": 15,
+          "score": 5,
+          "shortcut": true,
+          "flag": "bad_coffee",
+          "note": "Kort koffeinpåslag, men magen protesterar."
+        }
+      ]
+    },
+    {
+      "id": "epikris-1552",
+      "act": 3,
+      "time": "15:52",
+      "zone": "journal",
+      "title": "Spök-epikrisen",
+      "patientIndex": 0,
+      "iconIndex": 1,
+      "callbackFlags": [
+        "missed_sepsis",
+        "rushed_discharge"
+      ],
+      "callbackText": " (Dessutom blinkar telefonen från akuten igen efter din tidigare genväg... +10 Kaos!)",
+      "callbackChaos": 10,
+      "text": "Tre epikriser kvar innan hemgång. Den sista är en kopierad mall från i tisdags med fel datum och en bortglömd spökdiagnos.",
+      "options": [
+        {
+          "label": "Rensa mallen, diktera kort och skarpt, signera.",
+          "chaos": -5,
+          "caffeine": -10,
+          "score": 25,
+          "shortcut": false,
+          "flag": null,
+          "note": "Rent avslut innan cykeln."
+        },
+        {
+          "label": "Tryck spara och spring – ingen läser ändå epikriser på helgen.",
+          "chaos": 25,
+          "caffeine": 0,
+          "score": -15,
+          "shortcut": true,
+          "flag": "ghost_epicrisis",
+          "note": "Måndags-jag kommer att hata dig."
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "overlakare": {
+      "title": "Månadens Överläkare",
+      "image": "assets/outro-dusk.jpg",
+      "text": "16:00. Epikriserna är signerade, ingen patient har kvar sin mystiska sömntablett från 2014 och din cykel väntar utanför. Trevlig helg!"
+    },
+    "stabil": {
+      "title": "Stabil i motvind",
+      "image": "assets/outro-dusk.jpg",
+      "text": "16:04. Det blev några genvägar och kaffet var bitvis tvivelaktigt, men du tog dig ut med både legitimationen och förståndet i behåll."
+    },
+    "overtid": {
+      "title": "Övertid & Brandsläckning",
+      "image": "assets/outro-chaos.jpg",
+      "text": "16:47. Telefonen ringer fortfarande, pappershögen har egen gravitation och kanelbullen är torr. Vi ses på måndag – eller om två timmar."
+    },
+    "smitare": {
+      "title": "Smitaren i regnet",
+      "image": "assets/outro-dusk.jpg",
+      "text": "Du smet ut bakvägen före 16:00 medan Karin skakade på huvudet. Cykeln rullar snabbt – men samvetet (och måndagens inkorg) kommer ikapp."
+    }
+  }
+}

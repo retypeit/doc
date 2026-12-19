@@ -1,0 +1,46 @@
+{
+  "vill_hem": [
+    "16:00. Cykeln. Hem. Det är planen.",
+    "Jag kan nästan höra fredagstacosen ropa i fjärran.",
+    "Bara en liten grej till... sa ingen som någonsin gick hem i tid.",
+    "Det regnar ute, men det är i alla fall inte lysrörsregn."
+  ],
+  "idle_tick": [
+    "Hallå? Klockan tickar och jag vill inte bo på avdelning 4 i helgen.",
+    "Om jag står stilla tillräckligt länge kanske ingen ser mig.",
+    "Kaffet kallnar i realtid här.",
+    "Ska vi klicka på något, eller ska vi bara stirra på rullatorn?"
+  ],
+  "lag_koffein": [
+    "...signera... fredag... nej vänta, vilken patient var det här?",
+    "Hjärnan går på ångor och ett halvt kex från i morse.",
+    "Allt ser lite suddigt ut. Eller så är det bara fredag.",
+    "Ge mig kaffe innan jag dikterar mitt eget personnummer."
+  ],
+  "hogt_kaos": [
+    "Varför ringer alla telefoner samtidigt exakt klockan kvart i fyra?",
+    "Det här stod definitivt inte i platsannonsen.",
+    "Okej, andas. En patient, en pärm, ett andetag.",
+    "Någon har skrivit 'AKUT?' på tavlan utan namn. Klassiskt."
+  ],
+  "bra_val": [
+    "Snyggt. Kanske hinner jag före regnet ändå.",
+    "Det där var faktiskt riktigt geriatriskt av mig.",
+    "En sak mindre på måndag. Nu siktar vi på dörren.",
+    "Karin nickade gillande. Då vet man att det var rätt."
+  ],
+  "bakslag": [
+    "Jaha, då var det återuppringning klockan 16:12.",
+    "Måndags-jag kommer att hata fredags-jag för det där.",
+    "Det där kändes som en genväg direkt ner i ett kaninhål.",
+    "Suck. Hej då, fredagskväll."
+  ],
+  "fortid_neka": [
+    "Inte med tre osignerade epikriser och en tappad hörapparat på rum 2.",
+    "Karin tittar rakt på mig. Jag kan inte smita nu.",
+    "Okej, tryck en gång till om du verkligen vill göra en skamlig fejk-hemgång."
+  ],
+  "overtid": [
+    "16:47. Kaffet är kallt, bullen är torr och jag bor tydligen här nu."
+  ]
+}

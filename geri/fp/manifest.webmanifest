@@ -1,0 +1,13 @@
+{
+  "name": "Överleva Fredagsronden",
+  "short_name": "Fredagsronden",
+  "lang": "sv",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4e8d2",
+  "theme_color": "#f4e8d2",
+  "icons": [
+    { "src": "assets/apple-touch-icon.jpg", "sizes": "1024x1024", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Överleva Fredagsronden</title>
+  <meta name="description" content="Ta dig från 14:30 till 16:00 på geriatriken utan att Kaos når 100 %.">
+  <meta name="theme-color" content="#f4e8d2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fredagsronden">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.jpg">
+  <link rel="icon" href="assets/apple-touch-icon.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript><p class="noscript">Spelet kräver JavaScript.</p></noscript>
+
+  <!-- Startskärm -->
+  <main id="screen-start" class="screen screen-start">
+    <div class="start-inner">
+      <h1 class="sr-only">Överleva Fredagsronden</h1>
+      <div class="hero">
+        <img src="assets/start-screen.jpg" width="1344" height="756" alt="Läkaren står i avdelningskorridoren med en kaffemugg en regnig fredag.">
+        <button type="button" class="hero-hotspot" id="hero-start" tabindex="-1" aria-hidden="true"></button>
+      </div>
+      <div class="panel intro">
+        <p><strong>Mål:</strong> Överlev 14:30–16:00 och nå cykeln innan Kaos är 100 %.</p>
+        <p><strong>Koffein:</strong> Tunga beslut tär. Under 25 % börjar allt skaka.</p>
+        <p><strong>Kaos:</strong> Genvägar höjer det – och kan slå tillbaka senare.</p>
+        <div class="row">
+          <button type="button" class="btn btn-quiet" id="sound-start" data-sound aria-pressed="false">Ljud: av</button>
+          <button type="button" class="btn btn-primary" id="start-btn" disabled>Starta ronden</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Spelet -->
+  <main id="screen-game" class="screen screen-game" hidden>
+    <section class="map-col" aria-label="Avdelningskarta">
+      <div class="map" id="map">
+        <img src="assets/ward-map.jpg" width="1344" height="756" alt="Planlösning över geriatrikavdelningen.">
+        <div id="map-patients" aria-hidden="true"></div>
+        <div id="map-zones" aria-hidden="true"></div>
+        <div class="walker" id="walker" aria-hidden="true"></div>
+      </div>
+      <ol class="log" id="log" aria-label="Dagens beslut"></ol>
+    </section>
+
+    <div class="side-col">
+      <header class="topbar">
+        <div class="doctor-frame"><img id="doctor" src="assets/doctor-neutral.png" alt="Läkaren"></div>
+        <p class="bubble" id="mutter" role="status" aria-live="polite"></p>
+      </header>
+
+      <div class="hud panel">
+        <div class="hud-line">
+          <span class="clock" id="clock">14:30</span>
+          <span>Poäng <strong id="score">0</strong></span>
+          <button type="button" class="btn btn-quiet btn-small" data-sound aria-pressed="false">Ljud: av</button>
+          <button type="button" class="btn btn-leave btn-small" id="leave-btn">Gå hem nu</button>
+        </div>
+        <div class="meter">
+          <span>Koffein</span>
+          <div class="bar" id="bar-caffeine" role="meter" aria-label="Koffein" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          <output id="val-caffeine"></output>
+        </div>
+        <div class="meter">
+          <span>Kaos</span>
+          <div class="bar bar-chaos" id="bar-chaos" role="meter" aria-label="Kaos" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          <output id="val-chaos"></output>
+        </div>
+      </div>
+
+      <nav class="zones" id="zone-switch" aria-label="Zoner"></nav>
+      <div class="zone-peek" id="zone-peek" hidden></div>
+
+      <article class="card panel" id="card">
+        <div class="card-head">
+          <div class="sprite portrait" id="patient" role="img"></div>
+          <div class="sprite icon" id="icon" aria-hidden="true"></div>
+          <div>
+            <p class="card-meta" id="card-meta"></p>
+            <h2 id="card-title"></h2>
+          </div>
+        </div>
+        <p class="card-text" id="card-text"></p>
+        <div class="options" id="options"></div>
+        <div class="result" id="result" hidden>
+          <p id="result-note"></p>
+          <p class="deltas" id="result-deltas"></p>
+          <button type="button" class="btn btn-primary btn-block" id="next-btn">Nästa <kbd>Enter</kbd></button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Slutskärm -->
+  <main id="screen-end" class="screen screen-end" hidden>
+    <div class="end-inner">
+      <img class="end-image" id="end-image" width="1344" height="756" alt="">
+      <section class="panel">
+        <h2 id="end-title" tabindex="-1"></h2>
+        <p id="end-text"></p>
+        <p class="end-mutter" id="end-mutter"></p>
+        <p class="end-stats" id="end-stats"></p>
+      </section>
+      <section class="panel">
+        <h3>Dina val</h3>
+        <ol class="summary" id="summary"></ol>
+      </section>
+      <section class="panel">
+        <h3>Topp 10 på den här enheten</h3>
+        <form id="score-form" class="row" hidden>
+          <label for="initials">Initialer</label>
+          <input id="initials" maxlength="3" size="4" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          <button type="submit" class="btn btn-primary">Spara</button>
+        </form>
+        <ol class="highscores" id="highscores"></ol>
+      </section>
+      <button type="button" class="btn btn-primary btn-block" id="again-btn">Spela igen</button>
+    </div>
+  </main>
+
+  <dialog id="act-dialog" aria-labelledby="act-title">
+    <form method="dialog">
+      <p class="card-meta" id="act-time"></p>
+      <h2 id="act-title"></h2>
+      <p id="act-intro"></p>
+      <button class="btn btn-primary btn-block" autofocus>Fortsätt</button>
+    </form>
+  </dialog>
+
+  <dialog id="leave-dialog" aria-labelledby="leave-title">
+    <form method="dialog">
+      <h2 id="leave-title">Fejk-hemgång?</h2>
+      <p id="leave-line"></p>
+      <p>Du smiter ut bakvägen. Det ger <strong>0 poäng</strong>.</p>
+      <div class="row">
+        <button class="btn btn-quiet" value="stay" autofocus>Stanna kvar</button>
+        <button class="btn btn-leave" value="leave">Smit ut</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
